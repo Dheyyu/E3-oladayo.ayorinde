@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://1hunw3qhjiid"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_w81ou"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
+
+[node name="Player" type="CharacterBody3D" unique_id=88506775]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2122217699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_w81ou")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=660490820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_w81ou")
+
+[node name="CameraBoom" type="Node3D" parent="." unique_id=1165868417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraBoom" unique_id=2046561721]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0.8, 0.4, 3)
+
+[node name="ThrowPoint" type="Marker3D" parent="CameraBoom" unique_id=1727308790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.8)

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://3tyr85cej55t"]
 
+[ext_resource type="PackedScene" uid="uid://1hunw3qhjiid" path="res://player/player.tscn" id="1_6xmxd"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
 
 [sub_resource type="Sky" id="Sky_8vqkf"]
@@ -10,7 +12,7 @@ background_mode = 2
 sky = SubResource("Sky_8vqkf")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_w81ou"]
-size = Vector2(20, 20)
+size = Vector2(60, 60)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w81ou"]
 
@@ -29,3 +31,6 @@ mesh = SubResource("PlaneMesh_w81ou")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1525080354]
 shape = SubResource("WorldBoundaryShape3D_w81ou")
+
+[node name="Player" parent="." unique_id=88506775 instance=ExtResource("1_6xmxd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)

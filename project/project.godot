@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Exercise_3"
+run/main_scene="uid://3tyr85cej55t"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
