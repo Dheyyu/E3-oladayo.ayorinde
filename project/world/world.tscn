@@ -13,7 +13,21 @@ sky_material = SubResource("ProceduralSkyMaterial_mpdhx")
 background_mode = 2
 sky = SubResource("Sky_8vqkf")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_meg4g"]
+noise_type = 3
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_exnfo"]
+noise = SubResource("FastNoiseLite_meg4g")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id7xy"]
+albedo_color = Color(0.22745098, 0.49019608, 0.26666668, 1)
+albedo_texture = SubResource("NoiseTexture2D_exnfo")
+uv1_scale = Vector3(6, 6, 6)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_w81ou"]
+material = SubResource("StandardMaterial3D_id7xy")
 size = Vector2(60, 60)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w81ou"]
@@ -22,7 +36,8 @@ size = Vector2(60, 60)
 script = ExtResource("1_tcf2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=6229938]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
+transform = Transform3D(0.8660254, -0.3830222, 0.3213938, 0, 0.6427876, 0.7660444, -0.5, -0.6634139, 0.55667037, 0, 5, 0)
+shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=991800800]
 environment = SubResource("Environment_w81ou")
