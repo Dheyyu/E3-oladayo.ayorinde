@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://3tyr85cej55t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
+
+[sub_resource type="Sky" id="Sky_8vqkf"]
+sky_material = SubResource("ProceduralSkyMaterial_mpdhx")
+
+[sub_resource type="Environment" id="Environment_w81ou"]
+background_mode = 2
+sky = SubResource("Sky_8vqkf")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w81ou"]
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w81ou"]
+
+[node name="World" type="Node3D" unique_id=154546548]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=6229938]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=991800800]
+environment = SubResource("Environment_w81ou")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=511371233]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1815330523]
+mesh = SubResource("PlaneMesh_w81ou")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1525080354]
+shape = SubResource("WorldBoundaryShape3D_w81ou")
