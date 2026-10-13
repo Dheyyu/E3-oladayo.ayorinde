@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3tyr85cej55t"]
 
 [ext_resource type="PackedScene" uid="uid://1hunw3qhjiid" path="res://player/player.tscn" id="1_6xmxd"]
+[ext_resource type="Script" uid="uid://by1q1y3ju5ah1" path="res://world/world.gd" id="1_tcf2h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
 
@@ -17,6 +18,7 @@ size = Vector2(60, 60)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w81ou"]
 
 [node name="World" type="Node3D" unique_id=154546548]
+script = ExtResource("1_tcf2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=6229938]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
