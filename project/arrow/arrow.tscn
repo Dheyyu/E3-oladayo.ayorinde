@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bcqrd4srwbljl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vqkf"]
+albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w81ou"]
+material = SubResource("StandardMaterial3D_8vqkf")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpdhx"]
+albedo_color = Color(0.6901961, 0.6901961, 0.6901961, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8vqkf"]
+material = SubResource("StandardMaterial3D_mpdhx")
+top_radius = 0.0
+bottom_radius = 0.04
+height = 0.12
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
+radius = 0.04
+height = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg84a"]
+albedo_color = Color(0.8392157, 0.22745098, 0.22745098, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r4u2a"]
+material = SubResource("StandardMaterial3D_dg84a")
+size = Vector3(0.01, 0.12, 0.18)
+
+[node name="Arrow" type="RigidBody3D" unique_id=1112919656]
+mass = 0.1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Shaft" type="MeshInstance3D" parent="." unique_id=1195575414]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_w81ou")
+
+[node name="Tip" type="MeshInstance3D" parent="." unique_id=1044422159]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.51)
+mesh = SubResource("CylinderMesh_8vqkf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1689361498]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.05)
+shape = SubResource("CapsuleShape3D_w81ou")
+
+[node name="Fletching1" type="MeshInstance3D" parent="." unique_id=1035190744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.36)
+mesh = SubResource("BoxMesh_r4u2a")
+
+[node name="Fletching2" type="MeshInstance3D" parent="." unique_id=1454111609]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.36)
+mesh = SubResource("BoxMesh_r4u2a")
