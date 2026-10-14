@@ -104,28 +104,23 @@ func _turn_body_toward_yaw(target_yaw: float, delta: float) -> void:
 func _release_arrow() -> void:
 	_is_drawing_bow = false
 	var launch_direction: Vector3 = -_arrow_spawn.global_basis.z
-	var point_blank_hit: Dictionary = _find_point_blank_hit(launch_direction)
+	if _is_shot_blocked(launch_direction):
+		return
 	var arrow: Arrow = arrow_scene.instantiate() as Arrow
 	add_sibling(arrow)
 	arrow.global_transform = _arrow_spawn.global_transform
 	arrow.add_collision_exception_with(self)
-	if point_blank_hit.is_empty():
-		var arrow_speed: float = lerpf(min_arrow_speed, max_arrow_speed, _draw_strength)
-		arrow.linear_velocity = launch_direction * arrow_speed
-	else:
-		var hit_position: Vector3 = point_blank_hit["position"]
-		arrow.global_position = hit_position - launch_direction * _ARROW_TIP_REACH
-		arrow.stick()
-	_draw_strength = 0.0
+	var arrow_speed: float = lerpf(min_arrow_speed, max_arrow_speed, _draw_strength)
+	arrow.linear_velocity = launch_direction * arrow_speed
 
 
-func _find_point_blank_hit(launch_direction: Vector3) -> Dictionary:
+func _is_shot_blocked(launch_direction: Vector3) -> bool:
 	var ray_start: Vector3 = _camera_boom.global_position
 	var ray_end: Vector3 = _arrow_spawn.global_position + launch_direction * _ARROW_TIP_REACH
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_start, ray_end)
 	query.exclude = [get_rid()]
-	return get_world_3d().direct_space_state.intersect_ray(query)
-
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	
 
 func _animate_limbs(delta: float) -> void:
 	var leg_swing: float = _calculate_leg_swing(delta)

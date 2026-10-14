@@ -20,7 +20,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	state.angular_velocity = Vector3.ZERO
 
 
-func stick() -> void:
+func _stick() -> void:
 	if _is_stuck:
 		return
 	_is_stuck = true
@@ -28,4 +28,4 @@ func stick() -> void:
 
 
 func _on_body_entered(_body: Node) -> void:
-	stick()
+	_stick()
