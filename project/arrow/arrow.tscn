@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bcqrd4srwbljl"]
 
+[ext_resource type="Script" uid="uid://d2s7ii71glumb" path="res://arrow/arrow.gd" id="1_jp72l"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vqkf"]
 albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
 
@@ -34,6 +36,8 @@ mass = 0.1
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
+script = ExtResource("1_jp72l")
+lifetime = null
 
 [node name="Shaft" type="MeshInstance3D" parent="." unique_id=1195575414]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
