@@ -1,23 +1,24 @@
 class_name Player extends CharacterBody3D
 
-const _MAX_PITCH: float = deg_to_rad(60.0)
-const _SWING_ANGLE: float = deg_to_rad(35.0)
-const _LIMB_BLEND: float = 15.0
-const _AIM_ARM_ANGLE: float = deg_to_rad(90.0)
+const _MAX_CAMERA_PITCH: float = deg_to_rad(60.0)
+const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
+const _LIMB_EASE_SPEED: float = 15.0
+const _ARM_RAISED_ANGLE: float = deg_to_rad(90.0)
+const _ARROW_TIP_REACH: float = 0.6
 
 @export var arrow_scene: PackedScene
-@export var speed: float = 6.0
+@export var walk_speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
-@export var turn_speed: float = 10.0
-@export var stride_rate: float = 1.6
-@export var min_launch_speed: float = 8.0
-@export var max_launch_speed: float = 28.0
-@export var draw_time: float = 1.0
+@export var body_turn_speed: float = 10.0
+@export var strides_per_second: float = 1.6
+@export var min_arrow_speed: float = 8.0
+@export var max_arrow_speed: float = 28.0
+@export var seconds_to_full_draw: float = 1.0
 
-var _stride_time: float = 0.0
-var _is_drawing: bool = false
-var _draw_amount: float = 0.0
+var _stride_phase: float = 0.0
+var _is_drawing_bow: bool = false
+var _draw_strength: float = 0.0
 
 @onready var _camera_boom: Node3D = $CameraBoom
 @onready var _arrow_spawn: Marker3D = $CameraBoom/ArrowSpawn
@@ -34,88 +35,126 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	if Input.is_action_just_pressed(&"jump") and is_on_floor():
-		velocity.y = jump_velocity
-
-	var input_dir: Vector2 = Input.get_vector(
-		&"move_left", &"move_right", &"move_forward", &"move_backward"
-	)
-	var camera_yaw: Basis = Basis(Vector3.UP, _camera_boom.rotation.y)
-	var direction: Vector3 = (camera_yaw * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	if direction != Vector3.ZERO:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-		if not _is_drawing:
-			_face_yaw(atan2(-direction.x, -direction.z), delta)
-	else:
-		velocity.x = move_toward(velocity.x, 0.0, speed)
-		velocity.z = move_toward(velocity.z, 0.0, speed)
-
-	if _is_drawing:
-		_draw_amount = minf(_draw_amount + delta / draw_time, 1.0)
-		_face_yaw(_camera_boom.rotation.y, delta)
-
+	_apply_gravity(delta)
+	_handle_jump()
+	_handle_walking(delta)
+	if _is_drawing_bow:
+		_draw_strength = minf(_draw_strength + delta / seconds_to_full_draw, 1.0)
+		_turn_body_toward_yaw(_camera_boom.rotation.y, delta)
 	move_and_slide()
 	_animate_limbs(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		_is_drawing = false
+		_is_drawing_bow = false
 		return
-
 	if event.is_action_pressed(&"shoot"):
-		_is_drawing = true
-		_draw_amount = 0.0
-	elif event.is_action_released(&"shoot") and _is_drawing:
+		_start_drawing_bow()
+	elif event.is_action_released(&"shoot") and _is_drawing_bow:
 		_release_arrow()
-
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
-	if mouse_motion == null:
+	if mouse_motion != null:
+		_orbit_camera(mouse_motion.relative)
+
+
+func _apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+
+func _handle_jump() -> void:
+	if Input.is_action_just_pressed(&"jump") and is_on_floor():
+		velocity.y = jump_velocity
+
+
+func _handle_walking(delta: float) -> void:
+	var input_direction: Vector2 = Input.get_vector(
+		&"move_left", &"move_right", &"move_forward", &"move_backward"
+	)
+	var camera_facing: Basis = Basis(Vector3.UP, _camera_boom.rotation.y)
+	var walk_input: Vector3 = Vector3(input_direction.x, 0.0, input_direction.y)
+	var walk_direction: Vector3 = (camera_facing * walk_input).normalized()
+	if walk_direction == Vector3.ZERO:
+		velocity.x = move_toward(velocity.x, 0.0, walk_speed)
+		velocity.z = move_toward(velocity.z, 0.0, walk_speed)
 		return
-	_camera_boom.rotation.y -= mouse_motion.relative.x * mouse_sensitivity
-	var pitch: float = _camera_boom.rotation.x - mouse_motion.relative.y * mouse_sensitivity
-	_camera_boom.rotation.x = clampf(pitch, -_MAX_PITCH, _MAX_PITCH)
+	velocity.x = walk_direction.x * walk_speed
+	velocity.z = walk_direction.z * walk_speed
+	if not _is_drawing_bow:
+		_turn_body_toward_yaw(atan2(-walk_direction.x, -walk_direction.z), delta)
 
 
-func _face_yaw(target_yaw: float, delta: float) -> void:
-	var weight: float = minf(turn_speed * delta, 1.0)
-	_body.rotation.y = lerp_angle(_body.rotation.y, target_yaw, weight)
+func _start_drawing_bow() -> void:
+	_is_drawing_bow = true
+	_draw_strength = 0.0
+
+
+func _orbit_camera(mouse_movement: Vector2) -> void:
+	_camera_boom.rotation.y -= mouse_movement.x * mouse_sensitivity
+	var new_pitch: float = _camera_boom.rotation.x - mouse_movement.y * mouse_sensitivity
+	_camera_boom.rotation.x = clampf(new_pitch, -_MAX_CAMERA_PITCH, _MAX_CAMERA_PITCH)
+
+
+func _turn_body_toward_yaw(target_yaw: float, delta: float) -> void:
+	var turn_progress: float = minf(body_turn_speed * delta, 1.0)
+	_body.rotation.y = lerp_angle(_body.rotation.y, target_yaw, turn_progress)
 
 
 func _release_arrow() -> void:
-	_is_drawing = false
+	_is_drawing_bow = false
+	var launch_direction: Vector3 = -_arrow_spawn.global_basis.z
+	var point_blank_hit: Dictionary = _find_point_blank_hit(launch_direction)
 	var arrow: Arrow = arrow_scene.instantiate() as Arrow
 	add_sibling(arrow)
 	arrow.global_transform = _arrow_spawn.global_transform
 	arrow.add_collision_exception_with(self)
-	var launch_speed: float = lerpf(min_launch_speed, max_launch_speed, _draw_amount)
-	arrow.linear_velocity = -_arrow_spawn.global_basis.z * launch_speed
-	_draw_amount = 0.0
+	if point_blank_hit.is_empty():
+		var arrow_speed: float = lerpf(min_arrow_speed, max_arrow_speed, _draw_strength)
+		arrow.linear_velocity = launch_direction * arrow_speed
+	else:
+		var hit_position: Vector3 = point_blank_hit["position"]
+		arrow.global_position = hit_position - launch_direction * _ARROW_TIP_REACH
+		arrow.stick()
+	_draw_strength = 0.0
+
+
+func _find_point_blank_hit(launch_direction: Vector3) -> Dictionary:
+	var ray_start: Vector3 = _camera_boom.global_position
+	var ray_end: Vector3 = _arrow_spawn.global_position + launch_direction * _ARROW_TIP_REACH
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
 func _animate_limbs(delta: float) -> void:
+	var leg_swing: float = _calculate_leg_swing(delta)
+	var ease_progress: float = minf(_LIMB_EASE_SPEED * delta, 1.0)
+	_left_hip.rotation.x = lerpf(_left_hip.rotation.x, leg_swing, ease_progress)
+	_right_hip.rotation.x = lerpf(_right_hip.rotation.x, -leg_swing, ease_progress)
+	if _is_drawing_bow:
+		_hold_bow_up(ease_progress)
+	else:
+		_swing_arms(leg_swing, ease_progress)
+
+
+func _calculate_leg_swing(delta: float) -> float:
 	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
-	var swing: float = 0.0
-	if is_on_floor() and horizontal_speed > 0.1:
-		_stride_time += delta * stride_rate * TAU
-		swing = sin(_stride_time) * _SWING_ANGLE
-	else:
-		_stride_time = 0.0
+	if not is_on_floor() or horizontal_speed < 0.1:
+		_stride_phase = 0.0
+		return 0.0
+	_stride_phase += delta * strides_per_second * TAU
+	return sin(_stride_phase) * _LIMB_SWING_ANGLE
 
-	var blend: float = minf(_LIMB_BLEND * delta, 1.0)
-	_left_hip.rotation.x = lerpf(_left_hip.rotation.x, swing, blend)
-	_right_hip.rotation.x = lerpf(_right_hip.rotation.x, -swing, blend)
 
-	if _is_drawing:
-		var aim_angle: float = _AIM_ARM_ANGLE + _camera_boom.rotation.x
-		_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, aim_angle, blend)
-		_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, aim_angle, blend)
-		_bow.rotation.x = lerpf(_bow.rotation.x, -_AIM_ARM_ANGLE, blend)
-	else:
-		_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, -swing, blend)
-		_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, swing, blend)
-		_bow.rotation.x = lerpf(_bow.rotation.x, 0.0, blend)
+func _hold_bow_up(ease_progress: float) -> void:
+	var aim_angle: float = _ARM_RAISED_ANGLE + _camera_boom.rotation.x
+	_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, aim_angle, ease_progress)
+	_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, aim_angle, ease_progress)
+	_bow.rotation.x = lerpf(_bow.rotation.x, -_ARM_RAISED_ANGLE, ease_progress)
+
+
+func _swing_arms(leg_swing: float, ease_progress: float) -> void:
+	_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, -leg_swing, ease_progress)
+	_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, leg_swing, ease_progress)
+	_bow.rotation.x = lerpf(_bow.rotation.x, 0.0, ease_progress)
