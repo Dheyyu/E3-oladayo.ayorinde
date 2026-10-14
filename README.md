@@ -29,4 +29,4 @@ Hold the left mouse button to draw the bow. The longer you hold, the farther and
 
 ## Third-Party Assets
 
-None yet. All models are built from Godot primitive meshes.
+- Kenney Future font from [Kenney Fonts](https://kenney.nl/assets/kenney-fonts) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
