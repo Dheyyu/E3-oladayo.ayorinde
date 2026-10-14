@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://evg044q5qf22"]
 
+[ext_resource type="Script" uid="uid://bx31h7cx5hnm5" path="res://target/target.gd" id="1_gdpld"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg84a"]
 albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
 
@@ -42,6 +44,7 @@ radius = 0.75
 size = Vector3(0.15, 1.2, 0.15)
 
 [node name="Target" type="StaticBody3D" unique_id=841475536]
+script = ExtResource("1_gdpld")
 
 [node name="Post" type="MeshInstance3D" parent="." unique_id=449309950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

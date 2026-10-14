@@ -6,13 +6,19 @@ var _is_stuck: bool = false
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
 	get_tree().create_timer(lifetime_seconds).timeout.connect(queue_free)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if _is_stuck:
 		return
+	if state.get_contact_count() > 0:
+		_strike(state.get_contact_collider_object(0), state.get_contact_local_position(0))
+		return
+	_point_along_flight_path(state)
+
+
+func _point_along_flight_path(state: PhysicsDirectBodyState3D) -> void:
 	var flight_velocity: Vector3 = state.linear_velocity
 	if flight_velocity.length_squared() < 0.01:
 		return
@@ -20,12 +26,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	state.angular_velocity = Vector3.ZERO
 
 
-func _stick() -> void:
-	if _is_stuck:
-		return
+func _strike(struck_object: Object, impact_point: Vector3) -> void:
 	_is_stuck = true
 	set_deferred(&"freeze", true)
-
-
-func _on_body_entered(_body: Node) -> void:
-	_stick()
+	if struck_object is Target:
+		(struck_object as Target).register_hit(impact_point)
