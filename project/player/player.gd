@@ -28,6 +28,7 @@ var _draw_strength: float = 0.0
 @onready var _left_hip: Node3D = $Body/LeftHip
 @onready var _right_hip: Node3D = $Body/RightHip
 @onready var _bow: Node3D = $Body/LeftShoulder/Bow
+@onready var _trajectory_preview: TrajectoryPreview = $TrajectoryPreview
 
 
 func _ready() -> void:
@@ -39,15 +40,14 @@ func _physics_process(delta: float) -> void:
 	_handle_jump()
 	_handle_walking(delta)
 	if _is_drawing_bow:
-		_draw_strength = minf(_draw_strength + delta / seconds_to_full_draw, 1.0)
-		_turn_body_toward_yaw(_camera_boom.rotation.y, delta)
+		_continue_drawing_bow(delta)
 	move_and_slide()
 	_animate_limbs(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		_is_drawing_bow = false
+		_stop_drawing_bow()
 		return
 	if event.is_action_pressed(&"shoot"):
 		_start_drawing_bow()
@@ -90,6 +90,22 @@ func _start_drawing_bow() -> void:
 	_draw_strength = 0.0
 
 
+func _continue_drawing_bow(delta: float) -> void:
+	_draw_strength = minf(_draw_strength + delta / seconds_to_full_draw, 1.0)
+	_turn_body_toward_yaw(_camera_boom.rotation.y, delta)
+	_trajectory_preview.show_arc(_arrow_spawn.global_position, _launch_velocity(), get_rid())
+
+
+func _stop_drawing_bow() -> void:
+	_is_drawing_bow = false
+	_trajectory_preview.hide_arc()
+
+
+func _launch_velocity() -> Vector3:
+	var arrow_speed: float = lerpf(min_arrow_speed, max_arrow_speed, _draw_strength)
+	return -_arrow_spawn.global_basis.z * arrow_speed
+
+
 func _orbit_camera(mouse_movement: Vector2) -> void:
 	_camera_boom.rotation.y -= mouse_movement.x * mouse_sensitivity
 	var new_pitch: float = _camera_boom.rotation.x - mouse_movement.y * mouse_sensitivity
@@ -102,16 +118,15 @@ func _turn_body_toward_yaw(target_yaw: float, delta: float) -> void:
 
 
 func _release_arrow() -> void:
-	_is_drawing_bow = false
-	var launch_direction: Vector3 = -_arrow_spawn.global_basis.z
-	if _is_shot_blocked(launch_direction):
+	var launch_velocity: Vector3 = _launch_velocity()
+	_stop_drawing_bow()
+	if _is_shot_blocked(launch_velocity.normalized()):
 		return
 	var arrow: Arrow = arrow_scene.instantiate() as Arrow
 	add_sibling(arrow)
 	arrow.global_transform = _arrow_spawn.global_transform
 	arrow.add_collision_exception_with(self)
-	var arrow_speed: float = lerpf(min_arrow_speed, max_arrow_speed, _draw_strength)
-	arrow.linear_velocity = launch_direction * arrow_speed
+	arrow.linear_velocity = launch_velocity
 
 
 func _is_shot_blocked(launch_direction: Vector3) -> bool:
@@ -120,7 +135,7 @@ func _is_shot_blocked(launch_direction: Vector3) -> bool:
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_start, ray_end)
 	query.exclude = [get_rid()]
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
-	
+
 
 func _animate_limbs(delta: float) -> void:
 	var leg_swing: float = _calculate_leg_swing(delta)

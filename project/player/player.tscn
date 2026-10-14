@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://g3il1md5kv1f" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="PackedScene" uid="uid://bcqrd4srwbljl" path="res://arrow/arrow.tscn" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://vgdtw8o823bt" path="res://player/trajectory_preview.gd" id="3_g1dw6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
 
@@ -64,6 +65,17 @@ size = Vector3(0.22, 0.8, 0.22)
 [node name="Player" type="CharacterBody3D" unique_id=88506775]
 script = ExtResource("1_oul6g")
 arrow_scene = ExtResource("2_rkbax")
+walk_speed = null
+jump_velocity = null
+mouse_sensitivity = null
+body_turn_speed = null
+strides_per_second = null
+min_arrow_speed = null
+max_arrow_speed = null
+seconds_to_full_draw = null
+
+[node name="TrajectoryPreview" type="Node3D" parent="." unique_id=623877126]
+script = ExtResource("3_g1dw6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=660490820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
