@@ -2,20 +2,45 @@
 
 [ext_resource type="Script" uid="uid://g3il1md5kv1f" path="res://player/player.gd" id="1_oul6g"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4717r"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg84a"]
 albedo_color = Color(0.18431373, 0.43529412, 0.8392157, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_w81ou"]
-material = SubResource("StandardMaterial3D_4717r")
+[sub_resource type="BoxMesh" id="BoxMesh_r4u2a"]
+material = SubResource("StandardMaterial3D_dg84a")
+size = Vector3(0.6, 0.7, 0.3)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hncm8"]
+albedo_color = Color(0.7764706, 0.5411765, 0.3529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dg84a"]
+material = SubResource("StandardMaterial3D_hncm8")
+size = Vector3(0.35, 0.35, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exn6h"]
+albedo_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hncm8"]
+material = SubResource("StandardMaterial3D_exn6h")
+size = Vector3(0.25, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpfbo"]
+albedo_color = Color(0.7764706, 0.5411765, 0.3529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_exn6h"]
+material = SubResource("StandardMaterial3D_qpfbo")
+size = Vector3(0.18, 0.65, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_behn7"]
+albedo_color = Color(0.22745098, 0.22745098, 0.2901961, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpfbo"]
+material = SubResource("StandardMaterial3D_behn7")
+size = Vector3(0.22, 0.8, 0.22)
 
 [node name="Player" type="CharacterBody3D" unique_id=88506775]
 script = ExtResource("1_oul6g")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2122217699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_w81ou")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=660490820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -29,3 +54,45 @@ transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.9902
 
 [node name="ThrowPoint" type="Marker3D" parent="CameraBoom" unique_id=1727308790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.8)
+
+[node name="Body" type="Node3D" parent="." unique_id=901482737]
+
+[node name="Torso" type="MeshInstance3D" parent="Body" unique_id=655750625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("BoxMesh_r4u2a")
+
+[node name="Head" type="MeshInstance3D" parent="Body" unique_id=1713684714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 0)
+mesh = SubResource("BoxMesh_dg84a")
+
+[node name="Eyes" type="MeshInstance3D" parent="Body/Head" unique_id=1186904728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.18)
+mesh = SubResource("BoxMesh_hncm8")
+
+[node name="LeftShoulder" type="Node3D" parent="Body" unique_id=976875500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.45, 0)
+
+[node name="LeftArm" type="MeshInstance3D" parent="Body/LeftShoulder" unique_id=543244245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("BoxMesh_exn6h")
+
+[node name="RightShoulder" type="Node3D" parent="Body" unique_id=545484350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.45, 0)
+
+[node name="RightArm" type="MeshInstance3D" parent="Body/RightShoulder" unique_id=1545128147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("BoxMesh_exn6h")
+
+[node name="LeftHip" type="Node3D" parent="Body" unique_id=1316781364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.8, 0)
+
+[node name="LeftLeg" type="MeshInstance3D" parent="Body/LeftHip" unique_id=85537494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("BoxMesh_qpfbo")
+
+[node name="RightHip" type="Node3D" parent="Body" unique_id=1921229062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.8, 0)
+
+[node name="RightLeg" type="MeshInstance3D" parent="Body/RightHip" unique_id=938857603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("BoxMesh_qpfbo")
