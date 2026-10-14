@@ -1,6 +1,11 @@
-extends Node3D
+class_name World extends Node3D
 
-var _score: int = 0
+signal score_changed(new_score: int)
+
+var _score: int = 0:
+	set(value):
+		_score = value
+		score_changed.emit(_score)
 
 @onready var _targets: Node3D = $Targets
 
@@ -20,4 +25,3 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_target_hit(points: int) -> void:
 	_score += points
-	print(_score)
