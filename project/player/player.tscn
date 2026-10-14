@@ -65,14 +65,6 @@ size = Vector3(0.22, 0.8, 0.22)
 [node name="Player" type="CharacterBody3D" unique_id=88506775]
 script = ExtResource("1_oul6g")
 arrow_scene = ExtResource("2_rkbax")
-walk_speed = null
-jump_velocity = null
-mouse_sensitivity = null
-body_turn_speed = null
-strides_per_second = null
-min_arrow_speed = null
-max_arrow_speed = null
-seconds_to_full_draw = null
 
 [node name="TrajectoryPreview" type="Node3D" parent="." unique_id=623877126]
 script = ExtResource("3_g1dw6")

@@ -5,6 +5,9 @@ const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
 const _LIMB_EASE_SPEED: float = 15.0
 const _ARM_RAISED_ANGLE: float = deg_to_rad(90.0)
 const _ARROW_TIP_REACH: float = 0.6
+const _AIM_CAMERA_POSITION: Vector3 = Vector3(0.6, 0.3, 1.2)
+const _AIM_FIELD_OF_VIEW: float = 55.0
+const _CAMERA_ZOOM_SPEED: float = 10.0
 
 @export var arrow_scene: PackedScene
 @export var walk_speed: float = 6.0
@@ -19,8 +22,11 @@ const _ARROW_TIP_REACH: float = 0.6
 var _stride_phase: float = 0.0
 var _is_drawing_bow: bool = false
 var _draw_strength: float = 0.0
+var _default_camera_position: Vector3 = Vector3.ZERO
+var _default_field_of_view: float = 75.0
 
 @onready var _camera_boom: Node3D = $CameraBoom
+@onready var _camera: Camera3D = $CameraBoom/Camera3D
 @onready var _arrow_spawn: Marker3D = $CameraBoom/ArrowSpawn
 @onready var _body: Node3D = $Body
 @onready var _left_shoulder: Node3D = $Body/LeftShoulder
@@ -33,6 +39,12 @@ var _draw_strength: float = 0.0
 
 func _ready() -> void:
 	assert(arrow_scene != null)
+	_default_camera_position = _camera.position
+	_default_field_of_view = _camera.fov
+
+
+func _process(delta: float) -> void:
+	_update_camera_zoom(delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -49,10 +61,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_stop_drawing_bow()
 		return
-	if event.is_action_pressed(&"shoot"):
+	if event.is_action_pressed(&"aim"):
 		_start_drawing_bow()
-	elif event.is_action_released(&"shoot") and _is_drawing_bow:
+	elif event.is_action_released(&"aim"):
+		_stop_drawing_bow()
+	elif event.is_action_pressed(&"shoot") and _is_drawing_bow:
 		_release_arrow()
+		_start_drawing_bow()
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if mouse_motion != null:
 		_orbit_camera(mouse_motion.relative)
@@ -110,6 +125,14 @@ func _orbit_camera(mouse_movement: Vector2) -> void:
 	_camera_boom.rotation.y -= mouse_movement.x * mouse_sensitivity
 	var new_pitch: float = _camera_boom.rotation.x - mouse_movement.y * mouse_sensitivity
 	_camera_boom.rotation.x = clampf(new_pitch, -_MAX_CAMERA_PITCH, _MAX_CAMERA_PITCH)
+
+
+func _update_camera_zoom(delta: float) -> void:
+	var zoom_progress: float = minf(_CAMERA_ZOOM_SPEED * delta, 1.0)
+	var target_position: Vector3 = _AIM_CAMERA_POSITION if _is_drawing_bow else _default_camera_position
+	var target_field_of_view: float = _AIM_FIELD_OF_VIEW if _is_drawing_bow else _default_field_of_view
+	_camera.position = _camera.position.lerp(target_position, zoom_progress)
+	_camera.fov = lerpf(_camera.fov, target_field_of_view, zoom_progress)
 
 
 func _turn_body_toward_yaw(target_yaw: float, delta: float) -> void:
