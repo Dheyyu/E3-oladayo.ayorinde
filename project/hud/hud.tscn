@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://h67tr0jylj67" path="res://hud/hud.gd" id="1_2gk58"]
 [ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="1_6ca3a"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4u2a"]
+bg_color = Color(0, 0, 0, 0.47058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg84a"]
+bg_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="Hud" type="Control" unique_id=1044690721]
 layout_mode = 3
 anchors_preset = 15
@@ -37,3 +47,24 @@ size_flags_horizontal = 3
 text = "Score:"
 label_settings = ExtResource("1_6ca3a")
 horizontal_alignment = 1
+
+[node name="PowerBar" type="ProgressBar" parent="." unique_id=877143083]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 18)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -82.0
+offset_right = 160.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_r4u2a")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dg84a")
+max_value = 1.0
+show_percentage = false

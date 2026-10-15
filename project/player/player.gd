@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody3D
 
+signal draw_strength_changed(draw_strength: float)
+
 const _MAX_CAMERA_PITCH: float = deg_to_rad(60.0)
 const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
 const _LIMB_EASE_SPEED: float = 15.0
@@ -109,11 +111,13 @@ func _continue_drawing_bow(delta: float) -> void:
 	_draw_strength = minf(_draw_strength + delta / seconds_to_full_draw, 1.0)
 	_turn_body_toward_yaw(_camera_boom.rotation.y, delta)
 	_trajectory_preview.show_arc(_arrow_spawn.global_position, _launch_velocity(), get_rid())
+	draw_strength_changed.emit(_draw_strength)
 
 
 func _stop_drawing_bow() -> void:
 	_is_drawing_bow = false
 	_trajectory_preview.hide_arc()
+	draw_strength_changed.emit(0.0)
 
 
 func _launch_velocity() -> Vector3:
