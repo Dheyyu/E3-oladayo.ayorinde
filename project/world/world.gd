@@ -10,11 +10,13 @@ var _enemies_remaining: int = 0
 var _has_game_ended: bool = false
 
 @onready var _enemies: Node3D = $Enemies
+@onready var _player: Player = $Player
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for enemy: Enemy in _enemies.get_children():
+		enemy.player = _player
 		enemy.died.connect(_on_enemy_died)
 	_enemy_total = _enemies.get_child_count()
 	_enemies_remaining = _enemy_total
