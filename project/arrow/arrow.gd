@@ -1,11 +1,13 @@
 class_name Arrow extends RigidBody3D
 
 @export var lifetime_seconds: float = 8.0
+@export var impact_sound: AudioStream
 
 var _is_stuck: bool = false
 
 
 func _ready() -> void:
+	assert(impact_sound != null)
 	get_tree().create_timer(lifetime_seconds).timeout.connect(queue_free)
 
 
@@ -31,3 +33,13 @@ func _strike(struck_object: Object, impact_point: Vector3) -> void:
 	set_deferred(&"freeze", true)
 	if struck_object is Target:
 		(struck_object as Target).register_hit(impact_point)
+	else:
+		_play_sound(impact_sound)
+
+
+func _play_sound(stream: AudioStream) -> void:
+	var sound: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound.stream = stream
+	sound.autoplay = true
+	sound.finished.connect(sound.queue_free)
+	add_sibling.call_deferred(sound)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://evg044q5qf22"]
 
 [ext_resource type="Script" uid="uid://bx31h7cx5hnm5" path="res://target/target.gd" id="1_gdpld"]
-[ext_resource type="AudioStream" uid="uid://dbkbog8b70u0x" path="res://target/target_hit.wav" id="2_sp8cc"]
+[ext_resource type="AudioStream" uid="uid://dj8o4yovh8ckp" path="res://target/target_hit.wav" id="2_sp8cc"]
 [ext_resource type="AudioStream" uid="uid://booem2oka8gep" path="res://target/bullseye.wav" id="3_itqbd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg84a"]
