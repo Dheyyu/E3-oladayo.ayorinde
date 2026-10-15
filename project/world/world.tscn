@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://evg044q5qf22" path="res://target/target.tscn" id="3_4717r"]
 [ext_resource type="PackedScene" uid="uid://dsxd0sbg3pj8g" path="res://hud/hud.tscn" id="4_h5o24"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_mmdvd"]
+[ext_resource type="PackedScene" uid="uid://c72or2r1fli2k" path="res://enemy/enemy.tscn" id="6_fn3g3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
 
@@ -151,3 +152,20 @@ player = NodePath("../../Player")
 stream = ExtResource("5_mmdvd")
 volume_db = -10.0
 autoplay = true
+
+[node name="Enemies" type="Node3D" parent="." unique_id=430185883]
+
+[node name="Enemy" parent="Enemies" unique_id=1817703709 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -5)
+
+[node name="Enemy2" parent="Enemies" unique_id=878847444 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, -2)
+
+[node name="Enemy3" parent="Enemies" unique_id=975612119 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -20)
+
+[node name="Enemy4" parent="Enemies" unique_id=64041794 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 0, -20)
+
+[node name="Enemy5" parent="Enemies" unique_id=419656328 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20, 0, 8)
