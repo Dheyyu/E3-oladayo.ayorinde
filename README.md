@@ -32,3 +32,9 @@ Hold right mouse to draw the bow. A dotted arc shows exactly where the arrow wil
 ## Third-Party Assets
 
 - Kenney Future font from [Kenney Fonts](https://kenney.nl/assets/kenney-fonts) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Bow draw, bow release, and blocked shot sounds from [Kenney's RPG Audio](https://kenney.nl/assets/rpg-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Arrow impact, target hit, and bullseye bell sounds from [Kenney's Impact Sounds](https://kenney.nl/assets/impact-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Button click from [Kenney's Interface Sounds](https://kenney.nl/assets/interface-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Jump sound from [Kenney's Digital Audio](https://kenney.nl/assets/digital-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Game over jingle from [Kenney's Music Jingles](https://kenney.nl/assets/music-jingles) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- "Adventure Theme" from Bullier's Gate OST by Saiabingi, from [OpenGameArt](https://opengameart.org/content/adventure-theme-bulliers-gate-ost), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
