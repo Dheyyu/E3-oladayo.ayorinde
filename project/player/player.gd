@@ -15,6 +15,8 @@ const _NOCK_DELAY_SECONDS: float = 0.4
 @export var arrow_scene: PackedScene
 @export var bow_release_sound: AudioStream
 @export var bow_draw_sound: AudioStream
+@export var shot_blocked_sound: AudioStream
+@export var jump_sound: AudioStream
 @export var walk_speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
@@ -46,6 +48,8 @@ func _ready() -> void:
 	assert(arrow_scene != null)
 	assert(bow_release_sound != null)
 	assert(bow_draw_sound != null)
+	assert(shot_blocked_sound != null)
+	assert(jump_sound != null)
 	_default_camera_position = _camera.position
 	_default_field_of_view = _camera.fov
 
@@ -88,6 +92,7 @@ func _apply_gravity(delta: float) -> void:
 func _handle_jump() -> void:
 	if Input.is_action_just_pressed(&"jump") and is_on_floor():
 		velocity.y = jump_velocity
+		_play_sound(jump_sound)
 
 
 func _handle_walking(delta: float) -> void:
@@ -162,6 +167,7 @@ func _release_arrow() -> void:
 	var launch_velocity: Vector3 = _launch_velocity()
 	_stop_drawing_bow()
 	if _is_shot_blocked(launch_velocity.normalized()):
+		_play_sound(shot_blocked_sound)
 		return
 	var arrow: Arrow = arrow_scene.instantiate() as Arrow
 	add_sibling(arrow)
