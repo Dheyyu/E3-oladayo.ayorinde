@@ -19,11 +19,13 @@ func _ready() -> void:
 	assert(bullseye_sound != null)
 
 
-func register_hit(impact_point: Vector3) -> void:
+func try_score_hit(impact_point: Vector3) -> bool:
 	var points: int = _score_for_impact(impact_point)
+	if points == 0:
+		return false
 	_play_sound(bullseye_sound if points == bullseye_points else hit_sound)
-	if points > 0:
-		hit.emit(points)
+	hit.emit(points)
+	return true
 
 
 func _score_for_impact(impact_point: Vector3) -> int:

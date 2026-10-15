@@ -31,9 +31,9 @@ func _point_along_flight_path(state: PhysicsDirectBodyState3D) -> void:
 func _strike(struck_object: Object, impact_point: Vector3) -> void:
 	_is_stuck = true
 	set_deferred(&"freeze", true)
-	if struck_object is Target:
-		(struck_object as Target).register_hit(impact_point)
-	else:
+	var struck_target: Target = struck_object as Target
+	var was_scored: bool = struck_target != null and struck_target.try_score_hit(impact_point)
+	if not was_scored:
 		_play_sound(impact_sound)
 
 
