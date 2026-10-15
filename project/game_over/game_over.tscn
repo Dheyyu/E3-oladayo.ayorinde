@@ -72,6 +72,7 @@ theme_override_constants/separation = 28
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1701704861]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Time's Up!"
 label_settings = ExtResource("2_fq5u1")
@@ -79,7 +80,7 @@ horizontal_alignment = 1
 
 [node name="FinalScoreTitle" type="Label" parent="VBoxContainer" unique_id=1872086498]
 layout_mode = 2
-text = "Final Score"
+text = "Enemies Defeated"
 label_settings = SubResource("LabelSettings_dg84a")
 horizontal_alignment = 1
 
