@@ -10,9 +10,11 @@ const _ARROW_TIP_REACH: float = 0.6
 const _AIM_CAMERA_POSITION: Vector3 = Vector3(0.6, 0.3, 1.2)
 const _AIM_FIELD_OF_VIEW: float = 55.0
 const _CAMERA_ZOOM_SPEED: float = 10.0
+const _NOCK_DELAY_SECONDS: float = 0.4
 
 @export var arrow_scene: PackedScene
 @export var bow_release_sound: AudioStream
+@export var bow_draw_sound: AudioStream
 @export var walk_speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
@@ -43,6 +45,7 @@ var _default_field_of_view: float = 75.0
 func _ready() -> void:
 	assert(arrow_scene != null)
 	assert(bow_release_sound != null)
+	assert(bow_draw_sound != null)
 	_default_camera_position = _camera.position
 	_default_field_of_view = _camera.fov
 
@@ -71,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_stop_drawing_bow()
 	elif event.is_action_pressed(&"shoot") and _is_drawing_bow:
 		_release_arrow()
-		_start_drawing_bow()
+		_nock_next_arrow()
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if mouse_motion != null:
 		_orbit_camera(mouse_motion.relative)
@@ -107,6 +110,7 @@ func _handle_walking(delta: float) -> void:
 func _start_drawing_bow() -> void:
 	_is_drawing_bow = true
 	_draw_strength = 0.0
+	_play_sound(bow_draw_sound)
 
 
 func _continue_drawing_bow(delta: float) -> void:
@@ -120,6 +124,14 @@ func _stop_drawing_bow() -> void:
 	_is_drawing_bow = false
 	_trajectory_preview.hide_arc()
 	draw_strength_changed.emit(0.0)
+
+
+func _nock_next_arrow() -> void:
+	await get_tree().create_timer(_NOCK_DELAY_SECONDS).timeout
+	var is_still_aiming: bool = Input.is_action_pressed(&"aim")
+	var is_mouse_captured: bool = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if is_still_aiming and is_mouse_captured and not _is_drawing_bow:
+		_start_drawing_bow()
 
 
 func _launch_velocity() -> Vector3:

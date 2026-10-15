@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bcqrd4srwbljl" path="res://arrow/arrow.tscn" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://vgdtw8o823bt" path="res://player/trajectory_preview.gd" id="3_g1dw6"]
 [ext_resource type="AudioStream" uid="uid://bxxyrj18eh682" path="res://player/bow_release.wav" id="3_yw30f"]
+[ext_resource type="AudioStream" uid="uid://dyspldv8t8mam" path="res://player/bow_draw.wav" id="4_qjkh3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
 
@@ -67,6 +68,7 @@ size = Vector3(0.22, 0.8, 0.22)
 script = ExtResource("1_oul6g")
 arrow_scene = ExtResource("2_rkbax")
 bow_release_sound = ExtResource("3_yw30f")
+bow_draw_sound = ExtResource("4_qjkh3")
 
 [node name="TrajectoryPreview" type="Node3D" parent="." unique_id=623877126]
 script = ExtResource("3_g1dw6")
