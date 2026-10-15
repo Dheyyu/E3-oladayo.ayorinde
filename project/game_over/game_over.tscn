@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
 [ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="2_fq5u1"]
+[ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
+[ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
 font_size = 24
@@ -110,3 +112,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
 text = "Main Menu"
+
+[node name="ButtonClickSound" type="AudioStreamPlayer" parent="." unique_id=161771056]
+stream = ExtResource("3_ko24k")
+
+[node name="GameOverJingle" type="AudioStreamPlayer" parent="." unique_id=1197508284]
+stream = ExtResource("4_otqin")
+autoplay = true

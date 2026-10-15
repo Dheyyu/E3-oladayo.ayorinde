@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2fn8bsa08ekk" path="res://main_menu/main_menu.gd" id="1_d3a7t"]
 [ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="1_oa53l"]
+[ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_3shxk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
 font_size = 24
@@ -88,3 +89,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
 text = "Play"
+
+[node name="ButtonClickSound" type="AudioStreamPlayer" parent="." unique_id=830893191]
+stream = ExtResource("3_3shxk")

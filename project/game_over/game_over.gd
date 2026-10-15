@@ -3,9 +3,12 @@ extends Control
 const _WORLD_SCENE_PATH: String = "res://world/world.tscn"
 const _MAIN_MENU_SCENE_PATH: String = "res://main_menu/main_menu.tscn"
 
+var _is_changing_scene: bool = false
+
 @onready var _score_label: Label = %ScoreLabel
 @onready var _play_again_button: Button = %PlayAgainButton
 @onready var _main_menu_button: Button = %MainMenuButton
+@onready var _button_click_sound: AudioStreamPlayer = $ButtonClickSound
 
 
 func _ready() -> void:
@@ -18,8 +21,17 @@ func _ready() -> void:
 
 
 func _on_play_again_button_pressed() -> void:
-	get_tree().change_scene_to_file(_WORLD_SCENE_PATH)
+	_change_scene_after_click(_WORLD_SCENE_PATH)
 
 
 func _on_main_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file(_MAIN_MENU_SCENE_PATH)
+	_change_scene_after_click(_MAIN_MENU_SCENE_PATH)
+
+
+func _change_scene_after_click(scene_path: String) -> void:
+	if _is_changing_scene:
+		return
+	_is_changing_scene = true
+	_button_click_sound.play()
+	await _button_click_sound.finished
+	get_tree().change_scene_to_file(scene_path)

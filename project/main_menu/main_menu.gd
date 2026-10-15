@@ -2,7 +2,10 @@ extends Control
 
 const _WORLD_SCENE_PATH: String = "res://world/world.tscn"
 
+var _is_changing_scene: bool = false
+
 @onready var _play_button: Button = %PlayButton
+@onready var _button_click_sound: AudioStreamPlayer = $ButtonClickSound
 
 
 func _ready() -> void:
@@ -12,4 +15,13 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file(_WORLD_SCENE_PATH)
+	_change_scene_after_click(_WORLD_SCENE_PATH)
+
+
+func _change_scene_after_click(scene_path: String) -> void:
+	if _is_changing_scene:
+		return
+	_is_changing_scene = true
+	_button_click_sound.play()
+	await _button_click_sound.finished
+	get_tree().change_scene_to_file(scene_path)
