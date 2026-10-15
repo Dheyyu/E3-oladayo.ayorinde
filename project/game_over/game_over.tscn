@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bwgpwdpho3ftk"]
+
+[ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
+[ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="2_fq5u1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4u2a"]
+font_size = 96
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4u2a"]
+bg_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hncm8"]
+bg_color = Color(0.7882353, 0.6039216, 0.101960786, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg84a"]
+bg_color = Color(1, 0.8509804, 0.3529412, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="GameOver" type="Control" unique_id=1104829473]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5x5gj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1416942173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.22745098, 0.14117648, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1920899237]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1701704861]
+layout_mode = 2
+text = "Time's Up!"
+label_settings = ExtResource("2_fq5u1")
+horizontal_alignment = 1
+
+[node name="FinalScoreTitle" type="Label" parent="VBoxContainer" unique_id=1872086498]
+layout_mode = 2
+text = "Final Score"
+label_settings = SubResource("LabelSettings_dg84a")
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer" unique_id=1874683437]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_r4u2a")
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer" unique_id=628124479]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.11764706, 0.22745098, 0.14117648, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
+text = "Play Again"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=180722814]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.11764706, 0.22745098, 0.14117648, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
+text = "Main Menu"
