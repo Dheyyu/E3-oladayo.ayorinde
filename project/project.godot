@@ -13,7 +13,6 @@ config_version=5
 config/name="Exercise_3"
 run/main_scene="uid://nlxkng2ugqha"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 
