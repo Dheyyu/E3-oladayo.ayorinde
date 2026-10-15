@@ -9,7 +9,8 @@ var _is_changing_scene: bool = false
 @onready var _play_again_button: Button = %PlayAgainButton
 @onready var _main_menu_button: Button = %MainMenuButton
 @onready var _button_click_sound: AudioStreamPlayer = $ButtonClickSound
-
+@onready var _game_over_jingle: AudioStreamPlayer = $GameOverJingle
+@onready var _music: AudioStreamPlayer = $Music
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_play_again_button.pressed.connect(_on_play_again_button_pressed)
 	_main_menu_button.pressed.connect(_on_main_menu_button_pressed)
 	_play_again_button.grab_focus()
+	_game_over_jingle.finished.connect(_music.play)
 
 
 func _on_play_again_button_pressed() -> void:

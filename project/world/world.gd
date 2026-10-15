@@ -3,7 +3,7 @@ class_name World extends Node3D
 signal score_changed(new_score: int)
 signal time_changed(time_remaining: float)
 
-const GAME_DURATION: float = 60.0
+const GAME_DURATION: float = 10.0
 const _END_GAME_DELAY_SECONDS: float = 1.0
 const _GAME_OVER_SCENE_PATH: String = "res://game_over/game_over.tscn"
 

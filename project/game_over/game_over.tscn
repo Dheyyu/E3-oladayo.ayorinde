@@ -4,6 +4,7 @@
 [ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="2_fq5u1"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
 [ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
+[ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_otqin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
 font_size = 24
@@ -119,3 +120,7 @@ stream = ExtResource("3_ko24k")
 [node name="GameOverJingle" type="AudioStreamPlayer" parent="." unique_id=1197508284]
 stream = ExtResource("4_otqin")
 autoplay = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=646899712]
+stream = ExtResource("5_otqin")
+volume_db = -12.0

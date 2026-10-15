@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://by1q1y3ju5ah1" path="res://world/world.gd" id="1_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://evg044q5qf22" path="res://target/target.tscn" id="3_4717r"]
 [ext_resource type="PackedScene" uid="uid://dsxd0sbg3pj8g" path="res://hud/hud.tscn" id="4_h5o24"]
+[ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_mmdvd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
 
@@ -145,3 +146,8 @@ transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.
 [node name="Hud" parent="CanvasLayer" unique_id=1044690721 node_paths=PackedStringArray("world", "player") instance=ExtResource("4_h5o24")]
 world = NodePath("../..")
 player = NodePath("../../Player")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="CanvasLayer/Hud" unique_id=915715073]
+stream = ExtResource("5_mmdvd")
+volume_db = -10.0
+autoplay = true
