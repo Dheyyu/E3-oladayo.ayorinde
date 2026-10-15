@@ -12,6 +12,7 @@ const _AIM_FIELD_OF_VIEW: float = 55.0
 const _CAMERA_ZOOM_SPEED: float = 10.0
 
 @export var arrow_scene: PackedScene
+@export var bow_release_sound: AudioStream
 @export var walk_speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
@@ -41,6 +42,7 @@ var _default_field_of_view: float = 75.0
 
 func _ready() -> void:
 	assert(arrow_scene != null)
+	assert(bow_release_sound != null)
 	_default_camera_position = _camera.position
 	_default_field_of_view = _camera.fov
 
@@ -154,6 +156,7 @@ func _release_arrow() -> void:
 	arrow.global_transform = _arrow_spawn.global_transform
 	arrow.add_collision_exception_with(self)
 	arrow.linear_velocity = launch_velocity
+	_play_sound(bow_release_sound)
 
 
 func _is_shot_blocked(launch_direction: Vector3) -> bool:
@@ -195,3 +198,11 @@ func _swing_arms(leg_swing: float, ease_progress: float) -> void:
 	_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, -leg_swing, ease_progress)
 	_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, leg_swing, ease_progress)
 	_bow.rotation.x = lerpf(_bow.rotation.x, 0.0, ease_progress)
+
+
+func _play_sound(stream: AudioStream) -> void:
+	var sound: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound.stream = stream
+	add_sibling(sound)
+	sound.play()
+	sound.finished.connect(sound.queue_free)
