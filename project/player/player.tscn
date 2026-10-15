@@ -25,7 +25,7 @@ albedo_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hncm8"]
 material = SubResource("StandardMaterial3D_exn6h")
-size = Vector3(0.25, 0.06, 0.02)
+size = Vector3(0.1, 0.06, 0.002675781)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpfbo"]
 albedo_color = Color(0.7764706, 0.5411765, 0.3529412, 1)
@@ -92,8 +92,12 @@ mesh = SubResource("BoxMesh_r4u2a")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 0)
 mesh = SubResource("BoxMesh_dg84a")
 
-[node name="Eyes" type="MeshInstance3D" parent="Body/Head" unique_id=1186904728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.18)
+[node name="RightEye" type="MeshInstance3D" parent="Body/Head" unique_id=1186904728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.04, -0.189)
+mesh = SubResource("BoxMesh_hncm8")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Body/Head" unique_id=1954867750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.04, -0.189)
 mesh = SubResource("BoxMesh_hncm8")
 
 [node name="LeftShoulder" type="Node3D" parent="Body" unique_id=976875500]
