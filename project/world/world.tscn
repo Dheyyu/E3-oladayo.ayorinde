@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://1hunw3qhjiid" path="res://player/player.tscn" id="1_6xmxd"]
 [ext_resource type="Script" uid="uid://by1q1y3ju5ah1" path="res://world/world.gd" id="1_tcf2h"]
-[ext_resource type="PackedScene" uid="uid://evg044q5qf22" path="res://target/target.tscn" id="3_4717r"]
 [ext_resource type="PackedScene" uid="uid://dsxd0sbg3pj8g" path="res://hud/hud.tscn" id="4_h5o24"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_mmdvd"]
+[ext_resource type="PackedScene" uid="uid://c72or2r1fli2k" path="res://enemy/enemy.tscn" id="6_fn3g3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mpdhx"]
 
@@ -122,25 +122,6 @@ radius = 1.0
 height = 5.0
 material = SubResource("StandardMaterial3D_hncm8")
 
-[node name="Targets" type="Node3D" parent="." unique_id=448890918]
-
-[node name="Target" parent="Targets" unique_id=841475536 instance=ExtResource("3_4717r")]
-
-[node name="Target2" parent="Targets" unique_id=1117477532 instance=ExtResource("3_4717r")]
-transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -12, 0, -8)
-
-[node name="Target3" parent="Targets" unique_id=961234512 instance=ExtResource("3_4717r")]
-transform = Transform3D(0.9335804, 0, -0.35836795, 0, 1, 0, 0.35836795, 0, 0.9335804, 14, 0, -16)
-
-[node name="Target4" parent="Targets" unique_id=447141403 instance=ExtResource("3_4717r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -12)
-
-[node name="Target5" parent="Targets" unique_id=1854023664 instance=ExtResource("3_4717r")]
-transform = Transform3D(0.8910065, 0, 0.45399052, 0, 1, 0, -0.45399052, 0, 0.8910065, -22, 0, -24)
-
-[node name="Target6" parent="Targets" unique_id=912206157 instance=ExtResource("3_4717r")]
-transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 22, 0, 18)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=570168787]
 
 [node name="Hud" parent="CanvasLayer" unique_id=1044690721 node_paths=PackedStringArray("world", "player") instance=ExtResource("4_h5o24")]
@@ -151,3 +132,20 @@ player = NodePath("../../Player")
 stream = ExtResource("5_mmdvd")
 volume_db = -10.0
 autoplay = true
+
+[node name="Enemies" type="Node3D" parent="." unique_id=430185883]
+
+[node name="Enemy" parent="Enemies" unique_id=1817703709 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -5)
+
+[node name="Enemy2" parent="Enemies" unique_id=878847444 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, -2)
+
+[node name="Enemy3" parent="Enemies" unique_id=975612119 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -20)
+
+[node name="Enemy4" parent="Enemies" unique_id=64041794 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 0, -20)
+
+[node name="Enemy5" parent="Enemies" unique_id=419656328 instance=ExtResource("6_fn3g3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20, 0, 8)

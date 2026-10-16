@@ -6,6 +6,7 @@ const _MAIN_MENU_SCENE_PATH: String = "res://main_menu/main_menu.tscn"
 var _is_changing_scene: bool = false
 
 @onready var _score_label: Label = %ScoreLabel
+@onready var _title_label: Label = %TitleLabel
 @onready var _play_again_button: Button = %PlayAgainButton
 @onready var _main_menu_button: Button = %MainMenuButton
 @onready var _button_click_sound: AudioStreamPlayer = $ButtonClickSound
@@ -14,12 +15,22 @@ var _is_changing_scene: bool = false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_score_label.text = str(get_tree().get_meta(&"final_score", 0))
-	get_tree().remove_meta(&"final_score")
+	_show_round_results()
 	_play_again_button.pressed.connect(_on_play_again_button_pressed)
 	_main_menu_button.pressed.connect(_on_main_menu_button_pressed)
 	_play_again_button.grab_focus()
 	_game_over_jingle.finished.connect(_music.play)
+
+
+func _show_round_results() -> void:
+	var did_player_win: bool = get_tree().get_meta(&"player_won", false)
+	var enemies_defeated: int = get_tree().get_meta(&"enemies_defeated", 0)
+	var enemy_total: int = get_tree().get_meta(&"enemy_total", 0)
+	_title_label.text = "Victory!" if did_player_win else "Defeated"
+	_score_label.text = "%d / %d" % [enemies_defeated, enemy_total]
+	get_tree().remove_meta(&"player_won")
+	get_tree().remove_meta(&"enemies_defeated")
+	get_tree().remove_meta(&"enemy_total")
 
 
 func _on_play_again_button_pressed() -> void:

@@ -15,7 +15,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if _is_stuck:
 		return
 	if state.get_contact_count() > 0:
-		_strike(state.get_contact_collider_object(0), state.get_contact_local_position(0))
+		_strike(state.get_contact_collider_object(0))
 		return
 	_point_along_flight_path(state)
 
@@ -28,13 +28,15 @@ func _point_along_flight_path(state: PhysicsDirectBodyState3D) -> void:
 	state.angular_velocity = Vector3.ZERO
 
 
-func _strike(struck_object: Object, impact_point: Vector3) -> void:
+func _strike(struck_object: Object) -> void:
 	_is_stuck = true
 	set_deferred(&"freeze", true)
-	var struck_target: Target = struck_object as Target
-	var was_scored: bool = struck_target != null and struck_target.try_score_hit(impact_point)
-	if not was_scored:
+	var struck_enemy: Enemy = struck_object as Enemy
+	if struck_enemy == null:
 		_play_sound(impact_sound)
+		return
+	struck_enemy.register_hit()
+	queue_free()
 
 
 func _play_sound(stream: AudioStream) -> void:
