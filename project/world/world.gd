@@ -21,6 +21,7 @@ func _ready() -> void:
 	_enemy_total = _enemies.get_child_count()
 	_enemies_remaining = _enemy_total
 	enemies_remaining_changed.emit(_enemies_remaining, _enemy_total)
+	_player.health_changed.connect(_on_player_health_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -46,3 +47,8 @@ func _on_enemy_died() -> void:
 	enemies_remaining_changed.emit(_enemies_remaining, _enemy_total)
 	if _enemies_remaining == 0:
 		_end_game(true)
+
+
+func _on_player_health_changed(new_health: int) -> void:
+	if new_health <= 0:
+		_end_game(false)

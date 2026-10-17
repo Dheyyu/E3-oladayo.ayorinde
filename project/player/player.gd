@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody3D
 
 signal draw_strength_changed(draw_strength: float)
+signal health_changed(new_health: int)
 
 const _MAX_CAMERA_PITCH: float = deg_to_rad(60.0)
 const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
@@ -25,12 +26,14 @@ const _NOCK_DELAY_SECONDS: float = 0.4
 @export var min_arrow_speed: float = 8.0
 @export var max_arrow_speed: float = 28.0
 @export var seconds_to_full_draw: float = 1.0
+@export var max_health: int = 100
 
 var _stride_phase: float = 0.0
 var _is_drawing_bow: bool = false
 var _draw_strength: float = 0.0
 var _default_camera_position: Vector3 = Vector3.ZERO
 var _default_field_of_view: float = 75.0
+var _health: int = 0
 
 @onready var _camera_boom: Node3D = $CameraBoom
 @onready var _camera: Camera3D = $CameraBoom/Camera3D
@@ -45,6 +48,7 @@ var _default_field_of_view: float = 75.0
 
 
 func _ready() -> void:
+	_health = max_health
 	assert(arrow_scene != null)
 	assert(bow_release_sound != null)
 	assert(bow_draw_sound != null)
@@ -82,6 +86,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if mouse_motion != null:
 		_orbit_camera(mouse_motion.relative)
+
+
+func take_damage(amount: int) -> void:
+	if _health <= 0:
+		return
+	_health = maxi(_health - amount, 0)
+	health_changed.emit(_health)
 
 
 func _apply_gravity(delta: float) -> void:

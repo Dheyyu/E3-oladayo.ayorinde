@@ -13,6 +13,20 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w81ou"]
+bg_color = Color(0, 0, 0, 0.47058824)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vqkf"]
+bg_color = Color(0.24705882, 0.7490196, 0.30980393, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="Hud" type="Control" unique_id=1044690721]
 layout_mode = 3
 anchors_preset = 15
@@ -59,4 +73,17 @@ mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_r4u2a")
 theme_override_styles/fill = SubResource("StyleBoxFlat_dg84a")
 max_value = 1.0
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1755263830]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 26)
+layout_mode = 1
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 324.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_w81ou")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8vqkf")
 show_percentage = false
