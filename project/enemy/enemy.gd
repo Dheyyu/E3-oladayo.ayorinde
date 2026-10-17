@@ -6,6 +6,10 @@ const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
 const _LIMB_EASE_SPEED: float = 15.0
 const _ARRIVAL_DISTANCE: float = 0.5
 const _PLAYER_CHEST_HEIGHT: float = 1.2
+const _WIND_UP_ANGLE: float = deg_to_rad(-135.0)
+const _RELEASE_ANGLE: float = deg_to_rad(100.0)
+const _WIND_UP_SECONDS: float = 0.35
+const _RELEASE_SECONDS: float = 0.12
 
 @export var player: Player
 @export var rock_scene: PackedScene
@@ -23,6 +27,7 @@ const _PLAYER_CHEST_HEIGHT: float = 1.2
 var _health: int = 0
 var _home_position: Vector3 = Vector3.ZERO
 var _stride_phase: float = 0.0
+var _is_throwing: bool = false
 
 @onready var _left_shoulder: Node3D = $Body/LeftShoulder
 @onready var _right_shoulder: Node3D = $Body/RightShoulder
@@ -30,6 +35,7 @@ var _stride_phase: float = 0.0
 @onready var _right_hip: Node3D = $Body/RightHip
 @onready var _throw_point: Marker3D = $ThrowPoint
 @onready var _throw_timer: Timer = $ThrowTimer
+@onready var _held_rock: MeshInstance3D = $Body/RightShoulder/HeldRock
 
 
 func _ready() -> void:
@@ -99,7 +105,8 @@ func _animate_limbs(delta: float) -> void:
 	_left_hip.rotation.x = lerpf(_left_hip.rotation.x, leg_swing, ease_progress)
 	_right_hip.rotation.x = lerpf(_right_hip.rotation.x, -leg_swing, ease_progress)
 	_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, -leg_swing, ease_progress)
-	_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, leg_swing, ease_progress)
+	if not _is_throwing:
+		_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, leg_swing, ease_progress)
 
 
 func _calculate_leg_swing(delta: float) -> float:
@@ -131,6 +138,25 @@ func _throw_rock() -> void:
 	rock.linear_velocity = _launch_velocity_toward(_aim_point())
 
 
+func _start_throw() -> void:
+	_is_throwing = true
+	var throw_motion: Tween = create_tween()
+	throw_motion.tween_property(_right_shoulder, "rotation:x", _WIND_UP_ANGLE, _WIND_UP_SECONDS)
+	throw_motion.tween_property(_right_shoulder, "rotation:x", _RELEASE_ANGLE, _RELEASE_SECONDS)
+	throw_motion.tween_callback(_release_rock)
+
+
+func _release_rock() -> void:
+	_held_rock.visible = false
+	_throw_rock()
+	_finish_throw()
+
+
+func _finish_throw() -> void:
+	_is_throwing = false
+	_held_rock.visible = true
+
+
 func _aim_point() -> Vector3:
 	var miss_offset: Vector3 = Vector3(
 		randf_range(-aim_error, aim_error), 0.0, randf_range(-aim_error, aim_error)
@@ -145,5 +171,5 @@ func _launch_velocity_toward(aim_point: Vector3) -> Vector3:
 
 func _on_throw_timer_timeout() -> void:
 	if player != null and _is_player_in_throwing_range():
-		_throw_rock()
+		_start_throw()
 	_schedule_next_throw()

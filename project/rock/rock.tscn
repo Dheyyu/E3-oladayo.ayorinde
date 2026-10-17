@@ -7,11 +7,11 @@ albedo_color = Color(0.43137255, 0.41568628, 0.39215687, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_w81ou"]
 material = SubResource("StandardMaterial3D_8vqkf")
-radius = 0.25
-height = 0.5
+radius = 0.12
+height = 0.24
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_w81ou"]
-radius = 0.25
+radius = 0.12
 
 [node name="Rock" type="RigidBody3D" unique_id=1465436198]
 continuous_cd = true
