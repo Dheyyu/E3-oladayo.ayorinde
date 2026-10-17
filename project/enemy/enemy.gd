@@ -5,8 +5,14 @@ signal died
 const _LIMB_SWING_ANGLE: float = deg_to_rad(35.0)
 const _LIMB_EASE_SPEED: float = 15.0
 const _ARRIVAL_DISTANCE: float = 0.5
+const _PLAYER_CHEST_HEIGHT: float = 1.2
 
 @export var player: Player
+@export var rock_scene: PackedScene
+@export var throw_range: float = 22.0
+@export var seconds_between_throws: float = 2.5
+@export var rock_flight_seconds: float = 1.2
+@export var aim_error: float = 1.5
 @export var max_health: int = 100
 @export var arrow_damage: int = 35
 @export var walk_speed: float = 3.0
@@ -22,11 +28,16 @@ var _stride_phase: float = 0.0
 @onready var _right_shoulder: Node3D = $Body/RightShoulder
 @onready var _left_hip: Node3D = $Body/LeftHip
 @onready var _right_hip: Node3D = $Body/RightHip
+@onready var _throw_point: Marker3D = $ThrowPoint
+@onready var _throw_timer: Timer = $ThrowTimer
 
 
 func _ready() -> void:
+	assert(rock_scene != null)
 	_health = max_health
 	_home_position = global_position
+	_throw_timer.timeout.connect(_on_throw_timer_timeout)
+	_schedule_next_throw()
 
 
 func _physics_process(delta: float) -> void:
@@ -102,3 +113,37 @@ func _calculate_leg_swing(delta: float) -> float:
 
 func _is_dead() -> bool:
 	return _health <= 0
+
+
+func _schedule_next_throw() -> void:
+	_throw_timer.start(seconds_between_throws * randf_range(0.8, 1.2))
+
+
+func _is_player_in_throwing_range() -> bool:
+	return _flatten(player.global_position - global_position).length() <= throw_range
+
+
+func _throw_rock() -> void:
+	var rock: Rock = rock_scene.instantiate() as Rock
+	add_sibling(rock)
+	rock.global_position = _throw_point.global_position
+	rock.add_collision_exception_with(self)
+	rock.linear_velocity = _launch_velocity_toward(_aim_point())
+
+
+func _aim_point() -> Vector3:
+	var miss_offset: Vector3 = Vector3(
+		randf_range(-aim_error, aim_error), 0.0, randf_range(-aim_error, aim_error)
+	)
+	return player.global_position + Vector3.UP * _PLAYER_CHEST_HEIGHT + miss_offset
+
+
+func _launch_velocity_toward(aim_point: Vector3) -> Vector3:
+	var travel: Vector3 = aim_point - _throw_point.global_position
+	return travel / rock_flight_seconds - 0.5 * get_gravity() * rock_flight_seconds
+
+
+func _on_throw_timer_timeout() -> void:
+	if player != null and _is_player_in_throwing_range():
+		_throw_rock()
+	_schedule_next_throw()
