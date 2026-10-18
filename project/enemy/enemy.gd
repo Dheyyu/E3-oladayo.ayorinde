@@ -14,6 +14,7 @@ const _RELEASE_SECONDS: float = 0.12
 @export var player: Player
 @export var rock_scene: PackedScene
 @export var hit_sound: AudioStream
+@export var throw_sound: AudioStream
 @export var throw_range: float = 22.0
 @export var seconds_between_throws: float = 2.5
 @export var rock_flight_seconds: float = 1.2
@@ -42,6 +43,7 @@ var _is_throwing: bool = false
 func _ready() -> void:
 	assert(rock_scene != null)
 	assert(hit_sound != null)
+	assert(throw_sound != null)
 	_health = max_health
 	_home_position = global_position
 	_throw_timer.timeout.connect(_on_throw_timer_timeout)
@@ -160,6 +162,7 @@ func _start_throw() -> void:
 func _release_rock() -> void:
 	_held_rock.visible = false
 	_throw_rock()
+	_play_sound(throw_sound)
 	_finish_throw()
 
 

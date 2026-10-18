@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://7csupfaj6x5x" path="res://enemy/enemy.gd" id="1_2mvqj"]
 [ext_resource type="PackedScene" uid="uid://d2rs4cnh0chaf" path="res://rock/rock.tscn" id="2_ofsxj"]
 [ext_resource type="AudioStream" uid="uid://b0eygwcaxv38y" path="res://enemy/enemy_hit.wav" id="3_ppra6"]
+[ext_resource type="AudioStream" uid="uid://bnrpaayyia8cf" path="res://enemy/enemy_throw.wav" id="4_p200p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scxef"]
 
@@ -56,6 +57,7 @@ size = Vector3(0.22, 0.8, 0.22)
 script = ExtResource("1_2mvqj")
 rock_scene = ExtResource("2_ofsxj")
 hit_sound = ExtResource("3_ppra6")
+throw_sound = ExtResource("4_p200p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1689477935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

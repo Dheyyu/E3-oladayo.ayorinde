@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dyspldv8t8mam" path="res://player/bow_draw.wav" id="4_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://du3v6yj8k3sb2" path="res://player/shot_blocked.wav" id="5_boad6"]
 [ext_resource type="AudioStream" uid="uid://bbalk3ohq5s1i" path="res://player/jump.wav" id="6_rgyib"]
+[ext_resource type="AudioStream" uid="uid://fx7sgk7rru57" path="res://player/player_hurt.wav" id="7_rgyib"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w81ou"]
 
@@ -73,6 +74,7 @@ bow_release_sound = ExtResource("3_yw30f")
 bow_draw_sound = ExtResource("4_qjkh3")
 shot_blocked_sound = ExtResource("5_boad6")
 jump_sound = ExtResource("6_rgyib")
+hurt_sound = ExtResource("7_rgyib")
 
 [node name="TrajectoryPreview" type="Node3D" parent="." unique_id=623877126]
 script = ExtResource("3_g1dw6")
