@@ -13,6 +13,7 @@ const _RELEASE_SECONDS: float = 0.12
 
 @export var player: Player
 @export var rock_scene: PackedScene
+@export var hit_sound: AudioStream
 @export var throw_range: float = 22.0
 @export var seconds_between_throws: float = 2.5
 @export var rock_flight_seconds: float = 1.2
@@ -40,6 +41,7 @@ var _is_throwing: bool = false
 
 func _ready() -> void:
 	assert(rock_scene != null)
+	assert(hit_sound != null)
 	_health = max_health
 	_home_position = global_position
 	_throw_timer.timeout.connect(_on_throw_timer_timeout)
@@ -59,6 +61,7 @@ func register_hit() -> void:
 	if _is_dead():
 		return
 	_health -= arrow_damage
+	_play_sound(hit_sound)
 	if _is_dead():
 		died.emit()
 		queue_free()
@@ -116,6 +119,14 @@ func _calculate_leg_swing(delta: float) -> float:
 		return 0.0
 	_stride_phase += delta * strides_per_second * TAU
 	return sin(_stride_phase) * _LIMB_SWING_ANGLE
+
+
+func _play_sound(stream: AudioStream) -> void:
+	var sound: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound.stream = stream
+	sound.autoplay = true
+	sound.finished.connect(sound.queue_free)
+	add_sibling.call_deferred(sound)
 
 
 func _is_dead() -> bool:
