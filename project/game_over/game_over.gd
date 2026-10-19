@@ -13,6 +13,7 @@ var _is_changing_scene: bool = false
 @onready var _game_over_jingle: AudioStreamPlayer = $GameOverJingle
 @onready var _music: AudioStreamPlayer = $Music
 
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_show_round_results()
