@@ -2,7 +2,7 @@
 
 A 3D archery game implemented by Oladayo David Ayorinde.
 
-You are an archer on an open training field with one minute on the clock. Targets stand at different distances and heights, some out in the open, one perched on a crate, and one behind you. Move around the field, find good angles, and land as many arrows as close to the bullseye as you can before time runs out.
+You are an archer on an open field surrounded by five rock throwers. Each one guards its own part of the field, closes in when you get near, and hurls rocks at you in an arc. Move between the crates and pillars, line up your shots, and take them all down before they take you down.
 
 ## Controls
 
@@ -21,19 +21,17 @@ You are an archer on an open training field with one minute on the clock. Target
 
 ## How to Play
 
-Hold right mouse to draw the bow. A dotted arc shows exactly where the arrow will fly, and it reaches farther as the draw gets stronger over one second. Click left mouse to let the arrow go. Arrows are physics objects that fall under gravity, so distant targets need a higher aim. Standing right against a wall or crate blocks the shot.
+Hold right mouse to draw the bow. A dotted arc shows exactly where the arrow will fly, and it reaches farther as the power bar fills over one second. Click left mouse to let the arrow go. Arrows are physics objects that fall under gravity, so distant enemies need a higher aim. After each shot there is a short pause while the archer nocks the next arrow.
 
-| Ring | Points |
-| ---- | ------ |
-| Gold bullseye | 50 |
-| Red | 25 |
-| White | 10 |
+Each enemy takes three arrows to defeat. Enemies throw rocks that arc toward where you are standing, so keep moving to make them miss. You have 100 health and each rock that hits you takes 20. Your health bar turns from green to yellow to red as you get hurt.
+
+Defeat all five enemies to win. If your health runs out, you lose.
 
 ## Third-Party Assets
 
 - Kenney Future font from [Kenney Fonts](https://kenney.nl/assets/kenney-fonts) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
-- Bow draw, bow release, and blocked shot sounds from [Kenney's RPG Audio](https://kenney.nl/assets/rpg-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
-- Arrow impact, target hit, and bullseye bell sounds from [Kenney's Impact Sounds](https://kenney.nl/assets/impact-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Bow draw, bow release, blocked shot, and enemy throw sounds from [Kenney's RPG Audio](https://kenney.nl/assets/rpg-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Arrow impact, enemy hit, and player hurt sounds from [Kenney's Impact Sounds](https://kenney.nl/assets/impact-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - Button click from [Kenney's Interface Sounds](https://kenney.nl/assets/interface-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - Jump sound from [Kenney's Digital Audio](https://kenney.nl/assets/digital-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - Game over jingle from [Kenney's Music Jingles](https://kenney.nl/assets/music-jingles) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
