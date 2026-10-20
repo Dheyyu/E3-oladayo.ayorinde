@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bwgpwdpho3ftk"]
 
 [ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
+[ext_resource type="Texture2D" uid="uid://cixb55nbrqbuh" path="res://game_over/star.png" id="2_gmuuj"]
 [ext_resource type="Texture2D" uid="uid://cyj36e0ppgyfl" path="res://main_menu/background.png" id="2_otqin"]
 [ext_resource type="Texture2D" uid="uid://b0t1ub0a2psw7" path="res://main_menu/replay_icon.png" id="3_8daw5"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
+[ext_resource type="Texture2D" uid="uid://b6w8im76yno1e" path="res://game_over/star_outline.png" id="3_rlpkn"]
 [ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
 [ext_resource type="Texture2D" uid="uid://g50wppcomjby" path="res://main_menu/home_icon.png" id="4_urcv1"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_otqin"]
@@ -12,16 +14,6 @@
 font_size = 64
 outline_size = 12
 outline_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
-font_size = 36
-font_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
-outline_size = 6
-
-[sub_resource type="LabelSettings" id="LabelSettings_r4u2a"]
-font_size = 96
-outline_size = 12
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rnrvk"]
 
@@ -45,6 +37,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5x5gj")
+full_star_texture = ExtResource("2_gmuuj")
+empty_star_texture = ExtResource("3_rlpkn")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1158547647]
 modulate = Color(0.8509804, 0.8509804, 0.8509804, 1)
@@ -71,8 +65,55 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 20
 alignment = 1
+
+[node name="StarsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1432160997]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="VBoxContainer/StarsContainer" unique_id=1344885824]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3_rlpkn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="VBoxContainer/StarsContainer" unique_id=596001693]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_rlpkn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="VBoxContainer/StarsContainer" unique_id=1802929694]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("3_rlpkn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star4" type="TextureRect" parent="VBoxContainer/StarsContainer" unique_id=912163096]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_rlpkn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star5" type="TextureRect" parent="VBoxContainer/StarsContainer" unique_id=710733758]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3_rlpkn")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1701704861]
 unique_name_in_owner = true
@@ -81,20 +122,12 @@ text = "..."
 label_settings = SubResource("LabelSettings_ko24k")
 horizontal_alignment = 1
 
-[node name="FinalScoreTitle" type="Label" parent="VBoxContainer" unique_id=1872086498]
+[node name="ButtonRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1812113984]
 layout_mode = 2
-text = "Enemies Defeated"
-label_settings = SubResource("LabelSettings_dg84a")
-horizontal_alignment = 1
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="VBoxContainer" unique_id=1874683437]
-unique_name_in_owner = true
-layout_mode = 2
-text = "0"
-label_settings = SubResource("LabelSettings_r4u2a")
-horizontal_alignment = 1
-
-[node name="PlayAgainButton" type="Button" parent="VBoxContainer" unique_id=628124479]
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer/ButtonRow" unique_id=628124479]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
@@ -110,13 +143,15 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_j0535")
 icon = ExtResource("3_8daw5")
 icon_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=180722814]
+[node name="MainMenuButton" type="Button" parent="VBoxContainer/ButtonRow" unique_id=180722814]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/icon_pressed_color = Color(0.18039216, 0.54509807, 0.34117648, 1)
-theme_override_colors/icon_hover_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
+theme_override_colors/icon_normal_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
+theme_override_colors/icon_focus_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
+theme_override_colors/icon_pressed_color = Color(0.078431375, 0.2509804, 0.16470589, 1)
+theme_override_colors/icon_hover_color = Color(0.18039216, 0.54509807, 0.34117648, 1)
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_300tv")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5ly06")

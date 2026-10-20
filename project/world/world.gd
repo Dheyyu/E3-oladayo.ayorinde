@@ -5,6 +5,8 @@ signal enemies_remaining_changed(enemies_remaining: int, enemy_total: int)
 const _END_GAME_DELAY_SECONDS: float = 1.0
 const _GAME_OVER_SCENE_PATH: String = "res://game_over/game_over.tscn"
 
+@export var heal_per_enemy_defeated: int = 20
+
 var _enemy_total: int = 0
 var _enemies_remaining: int = 0
 var _has_game_ended: bool = false
@@ -45,7 +47,7 @@ func _end_game(did_player_win: bool) -> void:
 func _on_enemy_died() -> void:
 	_enemies_remaining -= 1
 	enemies_remaining_changed.emit(_enemies_remaining, _enemy_total)
-	_player.restore_full_health()
+	_player.heal(heal_per_enemy_defeated)
 	if _enemies_remaining == 0:
 		_end_game(true)
 

@@ -105,10 +105,10 @@ func take_damage(amount: int) -> void:
 	_shake_time_left = _HIT_SHAKE_SECONDS
 
 
-func restore_full_health() -> void:
-	if _health <= 0:
+func heal(amount: int) -> void:
+	if _health <= 0 or _health >= max_health:
 		return
-	_health = max_health
+	_health = mini(_health + amount, max_health)
 	health_changed.emit(_health)
 	_play_sound(heal_sound)
 
