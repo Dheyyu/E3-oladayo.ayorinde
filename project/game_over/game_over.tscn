@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
 [ext_resource type="Texture2D" uid="uid://cyj36e0ppgyfl" path="res://main_menu/background.png" id="2_otqin"]
+[ext_resource type="Texture2D" uid="uid://b0t1ub0a2psw7" path="res://main_menu/replay_icon.png" id="3_8daw5"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
 [ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
+[ext_resource type="Texture2D" uid="uid://g50wppcomjby" path="res://main_menu/home_icon.png" id="4_urcv1"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_otqin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ko24k"]
@@ -21,28 +23,19 @@ font_size = 96
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4u2a"]
-bg_color = Color(0.78431374, 0.47058824, 0.2901961, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rnrvk"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hncm8"]
-bg_color = Color(0.65882355, 0.37254903, 0.20784314, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gmuuj"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg84a"]
-bg_color = Color(0.8509804, 0.5529412, 0.37254903, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rlpkn"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3f7m4"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j0535"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_300tv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ly06"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hgqxn"]
 
 [node name="GameOver" type="Control" unique_id=1104829473]
 layout_mode = 3
@@ -106,25 +99,30 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 36
-theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_3f7m4")
-text = "Play Again"
+theme_override_colors/icon_normal_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
+theme_override_colors/icon_focus_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
+theme_override_colors/icon_pressed_color = Color(0.078431375, 0.2509804, 0.16470589, 1)
+theme_override_colors/icon_hover_color = Color(0.18039216, 0.54509807, 0.34117648, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rnrvk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gmuuj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rlpkn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j0535")
+icon = ExtResource("3_8daw5")
+icon_alignment = 1
 
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=180722814]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(0.18039216, 0.54509807, 0.34117648, 1)
+theme_override_colors/icon_hover_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
 theme_override_font_sizes/font_size = 36
-theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
-text = "Main Menu"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_300tv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5ly06")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hgqxn")
+icon = ExtResource("4_urcv1")
+icon_alignment = 1
 
 [node name="ButtonClickSound" type="AudioStreamPlayer" parent="." unique_id=161771056]
 stream = ExtResource("3_ko24k")

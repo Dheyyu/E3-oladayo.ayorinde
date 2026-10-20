@@ -29,13 +29,13 @@ Defeat all five enemies to win. If your health runs out, you lose.
 
 ## Third-Party Assets
 
-- Kenney Future font from [Kenney Fonts](https://kenney.nl/assets/kenney-fonts) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Play button icons and Kenney Future font from [Kenney's UI Pack](https://kenney.nl/assets/ui-pack), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - Bow draw, bow release, blocked shot, and enemy throw sounds from [Kenney's RPG Audio](https://kenney.nl/assets/rpg-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 - Arrow impact, enemy hit, and player hurt sounds from [Kenney's Impact Sounds](https://kenney.nl/assets/impact-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
-- Button click from [Kenney's Interface Sounds](https://kenney.nl/assets/interface-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- Button click and heal chime from [Kenney's Interface Sounds](https://kenney.nl/assets/interface-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - Menu background from [Kenney's Background Elements Remastered](https://kenney.nl/assets/background-elements-remastered) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 - Jump sound from [Kenney's Digital Audio](https://kenney.nl/assets/digital-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
