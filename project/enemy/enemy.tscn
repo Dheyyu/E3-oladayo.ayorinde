@@ -53,6 +53,22 @@ albedo_color = Color(0.22745098, 0.22745098, 0.2901961, 1)
 material = SubResource("StandardMaterial3D_behn7")
 size = Vector3(0.22, 0.8, 0.22)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p200p"]
+shading_mode = 0
+albedo_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r4u2a"]
+material = SubResource("StandardMaterial3D_p200p")
+size = Vector3(1.06, 0.18, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pmsee"]
+shading_mode = 0
+albedo_color = Color(0.8392157, 0.22745098, 0.22745098, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dg84a"]
+material = SubResource("StandardMaterial3D_pmsee")
+size = Vector3(1, 0.12, 0.05)
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1817703709]
 script = ExtResource("1_2mvqj")
 rock_scene = ExtResource("2_ofsxj")
@@ -121,3 +137,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.6, -0.7)
 one_shot = true
 
 [node name="Rock" parent="." unique_id=1465436198 instance=ExtResource("2_ofsxj")]
+
+[node name="HealthBar" type="Node3D" parent="." unique_id=1555039665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+
+[node name="Background" type="MeshInstance3D" parent="HealthBar" unique_id=1742807542]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_r4u2a")
+
+[node name="Fill" type="MeshInstance3D" parent="HealthBar" unique_id=1108533024]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_dg84a")

@@ -10,6 +10,7 @@ const _WIND_UP_ANGLE: float = deg_to_rad(-135.0)
 const _RELEASE_ANGLE: float = deg_to_rad(100.0)
 const _WIND_UP_SECONDS: float = 0.35
 const _RELEASE_SECONDS: float = 0.12
+const _HEALTH_BAR_WIDTH: float = 1.0
 
 @export var player: Player
 @export var rock_scene: PackedScene
@@ -38,6 +39,7 @@ var _is_throwing: bool = false
 @onready var _throw_point: Marker3D = $ThrowPoint
 @onready var _throw_timer: Timer = $ThrowTimer
 @onready var _held_rock: MeshInstance3D = $Body/RightShoulder/HeldRock
+@onready var _health_bar_fill: MeshInstance3D = $HealthBar/Fill
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func _ready() -> void:
 	assert(hit_sound != null)
 	assert(throw_sound != null)
 	_health = max_health
+	_show_health()
 	_home_position = global_position
 	_throw_timer.timeout.connect(_on_throw_timer_timeout)
 	_schedule_next_throw()
@@ -67,6 +70,8 @@ func register_hit() -> void:
 	if _is_dead():
 		died.emit()
 		queue_free()
+		return
+	_show_health()
 
 
 func _apply_gravity(delta: float) -> void:
@@ -129,6 +134,12 @@ func _play_sound(stream: AudioStream) -> void:
 	sound.autoplay = true
 	sound.finished.connect(sound.queue_free)
 	add_sibling.call_deferred(sound)
+
+
+func _show_health() -> void:
+	var health_fraction: float = clampf(float(_health) / float(max_health), 0.0, 1.0)
+	_health_bar_fill.scale.x = health_fraction
+	_health_bar_fill.position.x = -(1.0 - health_fraction) * _HEALTH_BAR_WIDTH * 0.5
 
 
 func _is_dead() -> bool:
