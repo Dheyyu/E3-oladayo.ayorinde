@@ -136,8 +136,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.6, -0.7)
 [node name="ThrowTimer" type="Timer" parent="." unique_id=1634302158]
 one_shot = true
 
-[node name="Rock" parent="." unique_id=1465436198 instance=ExtResource("2_ofsxj")]
-
 [node name="HealthBar" type="Node3D" parent="." unique_id=1555039665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 
