@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://nlxkng2ugqha"]
 
 [ext_resource type="Script" uid="uid://c2fn8bsa08ekk" path="res://main_menu/main_menu.gd" id="1_d3a7t"]
-[ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="1_oa53l"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_3shxk"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="4_bws42"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3shxk"]
+font_size = 72
+font_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
 font_size = 24
@@ -67,8 +72,8 @@ alignment = 1
 
 [node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1701704861]
 layout_mode = 2
-text = "Bullseye Range"
-label_settings = ExtResource("1_oa53l")
+text = "Arrow Fall"
+label_settings = SubResource("LabelSettings_3shxk")
 horizontal_alignment = 1
 
 [node name="InstructionsLabel" type="Label" parent="VBoxContainer" unique_id=1872086498]
