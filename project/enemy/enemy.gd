@@ -11,6 +11,11 @@ const _RELEASE_ANGLE: float = deg_to_rad(100.0)
 const _WIND_UP_SECONDS: float = 0.35
 const _RELEASE_SECONDS: float = 0.12
 const _HEALTH_BAR_WIDTH: float = 1.0
+const _HIT_PUNCH_SCALE: float = 1.15
+const _HIT_PUNCH_SECONDS: float = 0.08
+const _DEATH_GROW_SCALE: float = 1.3
+const _DEATH_SHRINK_SECONDS: float = 0.25
+const _DEATH_FINAL_SCALE: float = 0.01
 
 @export var player: Player
 @export var rock_scene: PackedScene
@@ -40,6 +45,9 @@ var _is_throwing: bool = false
 @onready var _throw_timer: Timer = $ThrowTimer
 @onready var _held_rock: MeshInstance3D = $Body/RightShoulder/HeldRock
 @onready var _health_bar_fill: MeshInstance3D = $HealthBar/Fill
+@onready var _body: Node3D = $Body
+@onready var _collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var _health_bar: Node3D = $HealthBar
 
 
 func _ready() -> void:
@@ -68,10 +76,10 @@ func register_hit() -> void:
 	_health -= arrow_damage
 	_play_sound(hit_sound)
 	if _is_dead():
-		died.emit()
-		queue_free()
+		_die()
 		return
 	_show_health()
+	_punch_body()
 
 
 func _apply_gravity(delta: float) -> void:
@@ -142,6 +150,24 @@ func _show_health() -> void:
 	_health_bar_fill.position.x = -(1.0 - health_fraction) * _HEALTH_BAR_WIDTH * 0.5
 
 
+func _punch_body() -> void:
+	var punch: Tween = create_tween()
+	punch.tween_property(_body, "scale", Vector3.ONE * _HIT_PUNCH_SCALE, _HIT_PUNCH_SECONDS)
+	punch.tween_property(_body, "scale", Vector3.ONE, _HIT_PUNCH_SECONDS)
+
+
+func _die() -> void:
+	died.emit()
+	set_physics_process(false)
+	_throw_timer.stop()
+	_health_bar.visible = false
+	_collision_shape.set_deferred(&"disabled", true)
+	var pop: Tween = create_tween()
+	pop.tween_property(_body, "scale", Vector3.ONE * _DEATH_GROW_SCALE, _HIT_PUNCH_SECONDS)
+	pop.tween_property(_body, "scale", Vector3.ONE * _DEATH_FINAL_SCALE, _DEATH_SHRINK_SECONDS)
+	pop.tween_callback(queue_free)
+
+
 func _is_dead() -> bool:
 	return _health <= 0
 
@@ -171,6 +197,8 @@ func _start_throw() -> void:
 
 
 func _release_rock() -> void:
+	if _is_dead():
+		return
 	_held_rock.visible = false
 	_throw_rock()
 	_play_sound(throw_sound)

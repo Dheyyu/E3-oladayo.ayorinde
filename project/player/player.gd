@@ -12,6 +12,8 @@ const _AIM_CAMERA_POSITION: Vector3 = Vector3(0.6, 0.3, 1.2)
 const _AIM_FIELD_OF_VIEW: float = 55.0
 const _CAMERA_ZOOM_SPEED: float = 10.0
 const _NOCK_DELAY_SECONDS: float = 0.4
+const _HIT_SHAKE_SECONDS: float = 0.3
+const _HIT_SHAKE_STRENGTH: float = 0.15
 
 @export var arrow_scene: PackedScene
 @export var bow_release_sound: AudioStream
@@ -36,6 +38,7 @@ var _draw_strength: float = 0.0
 var _default_camera_position: Vector3 = Vector3.ZERO
 var _default_field_of_view: float = 75.0
 var _health: int = 0
+var _shake_time_left: float = 0.0
 
 @onready var _camera_boom: Node3D = $CameraBoom
 @onready var _camera: Camera3D = $CameraBoom/Camera3D
@@ -64,6 +67,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_update_camera_zoom(delta)
+	_update_camera_shake(delta)
 
 
 func _physics_process(delta: float) -> void:
@@ -98,6 +102,7 @@ func take_damage(amount: int) -> void:
 	_health = maxi(_health - amount, 0)
 	health_changed.emit(_health)
 	_play_sound(hurt_sound)
+	_shake_time_left = _HIT_SHAKE_SECONDS
 
 
 func restore_full_health() -> void:
@@ -180,6 +185,15 @@ func _update_camera_zoom(delta: float) -> void:
 	var target_field_of_view: float = _AIM_FIELD_OF_VIEW if _is_drawing_bow else _default_field_of_view
 	_camera.position = _camera.position.lerp(target_position, zoom_progress)
 	_camera.fov = lerpf(_camera.fov, target_field_of_view, zoom_progress)
+
+
+func _update_camera_shake(delta: float) -> void:
+	if _shake_time_left <= 0.0:
+		return
+	_shake_time_left = maxf(_shake_time_left - delta, 0.0)
+	var shake_strength: float = _HIT_SHAKE_STRENGTH * _shake_time_left / _HIT_SHAKE_SECONDS
+	_camera.h_offset = randf_range(-shake_strength, shake_strength)
+	_camera.v_offset = randf_range(-shake_strength, shake_strength)
 
 
 func _turn_body_toward_yaw(target_yaw: float, delta: float) -> void:
