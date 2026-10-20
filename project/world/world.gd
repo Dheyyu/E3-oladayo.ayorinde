@@ -45,6 +45,7 @@ func _end_game(did_player_win: bool) -> void:
 func _on_enemy_died() -> void:
 	_enemies_remaining -= 1
 	enemies_remaining_changed.emit(_enemies_remaining, _enemy_total)
+	_player.restore_full_health()
 	if _enemies_remaining == 0:
 		_end_game(true)
 

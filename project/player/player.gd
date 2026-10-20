@@ -19,6 +19,7 @@ const _NOCK_DELAY_SECONDS: float = 0.4
 @export var shot_blocked_sound: AudioStream
 @export var jump_sound: AudioStream
 @export var hurt_sound: AudioStream
+@export var heal_sound: AudioStream
 @export var walk_speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
@@ -56,6 +57,7 @@ func _ready() -> void:
 	assert(shot_blocked_sound != null)
 	assert(jump_sound != null)
 	assert(hurt_sound != null)
+	assert(heal_sound != null)
 	_default_camera_position = _camera.position
 	_default_field_of_view = _camera.fov
 
@@ -96,6 +98,14 @@ func take_damage(amount: int) -> void:
 	_health = maxi(_health - amount, 0)
 	health_changed.emit(_health)
 	_play_sound(hurt_sound)
+
+
+func restore_full_health() -> void:
+	if _health <= 0:
+		return
+	_health = max_health
+	health_changed.emit(_health)
+	_play_sound(heal_sound)
 
 
 func _apply_gravity(delta: float) -> void:

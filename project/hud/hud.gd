@@ -5,9 +5,13 @@ const _WOUNDED_COLOR: Color = Color("f2c230")
 const _CRITICAL_COLOR: Color = Color("d63a3a")
 const _HEALTHY_THRESHOLD: float = 0.6
 const _WOUNDED_THRESHOLD: float = 0.3
+const _HEAL_FILL_SECONDS: float = 0.8
+const _DAMAGE_DRAIN_SECONDS: float = 0.25
 
 @export var world: World
 @export var player: Player
+
+var _health_animation: Tween
 
 @onready var _enemies_label: Label = %EnemiesLabel
 @onready var _power_bar: ProgressBar = %PowerBar
@@ -21,17 +25,26 @@ func _ready() -> void:
 	player.draw_strength_changed.connect(_on_player_draw_strength_changed)
 	player.health_changed.connect(_on_player_health_changed)
 	_health_bar.max_value = player.max_health
-	_show_health(player.max_health)
+	_draw_health(player.max_health)
 
 
-func _show_health(health: int) -> void:
+func _animate_health_to(new_health: int) -> void:
+	if _health_animation != null:
+		_health_animation.kill()
+	var is_healing: bool = new_health > _health_bar.value
+	var duration_seconds: float = _HEAL_FILL_SECONDS if is_healing else _DAMAGE_DRAIN_SECONDS
+	_health_animation = create_tween()
+	_health_animation.tween_method(_draw_health, _health_bar.value, float(new_health), duration_seconds)
+
+
+func _draw_health(health: float) -> void:
 	_health_bar.value = health
 	var fill_style: StyleBoxFlat = _health_bar.get_theme_stylebox(&"fill") as StyleBoxFlat
 	fill_style.bg_color = _color_for_health(health)
 
 
-func _color_for_health(health: int) -> Color:
-	var health_fraction: float = float(health) / float(player.max_health)
+func _color_for_health(health: float) -> Color:
+	var health_fraction: float = health / float(player.max_health)
 	if health_fraction > _HEALTHY_THRESHOLD:
 		return _HEALTHY_COLOR
 	if health_fraction > _WOUNDED_THRESHOLD:
@@ -49,4 +62,4 @@ func _on_player_draw_strength_changed(draw_strength: float) -> void:
 
 
 func _on_player_health_changed(new_health: int) -> void:
-	_show_health(new_health)
+	_animate_health_to(new_health)
