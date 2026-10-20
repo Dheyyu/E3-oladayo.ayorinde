@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
 [ext_resource type="Texture2D" uid="uid://cixb55nbrqbuh" path="res://game_over/star.png" id="2_gmuuj"]
 [ext_resource type="Texture2D" uid="uid://cyj36e0ppgyfl" path="res://main_menu/background.png" id="2_otqin"]
-[ext_resource type="Texture2D" uid="uid://b0t1ub0a2psw7" path="res://main_menu/replay_icon.png" id="3_8daw5"]
+[ext_resource type="Texture2D" uid="uid://b0t1ub0a2psw7" path="res://game_over/replay_icon.png" id="3_8daw5"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
 [ext_resource type="Texture2D" uid="uid://b6w8im76yno1e" path="res://game_over/star_outline.png" id="3_rlpkn"]
 [ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
-[ext_resource type="Texture2D" uid="uid://g50wppcomjby" path="res://main_menu/home_icon.png" id="4_urcv1"]
+[ext_resource type="Texture2D" uid="uid://g50wppcomjby" path="res://game_over/home_icon.png" id="4_urcv1"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_otqin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ko24k"]
@@ -168,4 +168,4 @@ autoplay = true
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=646899712]
 stream = ExtResource("5_otqin")
-volume_db = -12.0
+volume_db = -5.0

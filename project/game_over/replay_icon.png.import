@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0t1ub0a2psw7"
-path="res://.godot/imported/replay_icon.png-38fc367c6a9c42a3eee296060af8c51e.ctex"
+path="res://.godot/imported/replay_icon.png-a3ff0ceb468b844fdb6a9fa85b466ac8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main_menu/replay_icon.png"
-dest_files=["res://.godot/imported/replay_icon.png-38fc367c6a9c42a3eee296060af8c51e.ctex"]
+source_file="res://game_over/replay_icon.png"
+dest_files=["res://.godot/imported/replay_icon.png-a3ff0ceb468b844fdb6a9fa85b466ac8.ctex"]
 
 [params]
 

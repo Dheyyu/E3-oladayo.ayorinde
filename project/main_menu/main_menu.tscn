@@ -69,9 +69,9 @@ horizontal_alignment = 1
 
 [node name="InstructionsLabel" type="Label" parent="VBoxContainer" unique_id=1872086498]
 layout_mode = 2
-text = "     WASD / arrow keys to move, Space to jump
-     Hold right mouse to aim, left click to shoot
-     Defeat all 5 enemies before their rocks take you down"
+text = "WASD / arrow keys to move, Space to jump
+Hold right mouse to aim, left click to shoot
+Defeat all 5 enemies before their rocks take you down"
 label_settings = SubResource("LabelSettings_dg84a")
 horizontal_alignment = 1
 
@@ -97,4 +97,5 @@ stream = ExtResource("3_3shxk")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=860201717]
 stream = ExtResource("4_bws42")
+volume_db = -5.0
 autoplay = true
