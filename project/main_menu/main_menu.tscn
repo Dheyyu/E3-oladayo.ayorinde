@@ -1,40 +1,42 @@
 [gd_scene format=3 uid="uid://nlxkng2ugqha"]
 
 [ext_resource type="Script" uid="uid://c2fn8bsa08ekk" path="res://main_menu/main_menu.gd" id="1_d3a7t"]
+[ext_resource type="Texture2D" uid="uid://cyj36e0ppgyfl" path="res://main_menu/background.png" id="2_bws42"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_3shxk"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="4_bws42"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3shxk"]
 font_size = 72
-font_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
 outline_size = 12
-outline_color = Color(0, 0, 0, 1)
+outline_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
-font_size = 24
+font_size = 32
+font_color = Color(0.11764706, 0.36862746, 0.22745098, 1)
 outline_size = 6
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4u2a"]
-bg_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
+bg_color = Color(0.78431374, 0.47058824, 0.2901961, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hncm8"]
-bg_color = Color(0.7882353, 0.6039216, 0.101960786, 1)
+bg_color = Color(0.65882355, 0.37254903, 0.20784314, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg84a"]
-bg_color = Color(1, 0.8509804, 0.3529412, 1)
+bg_color = Color(0.78431374, 0.47058824, 0.2901961, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bws42"]
 
 [node name="MainMenu" type="Control" unique_id=1104829473]
 layout_mode = 3
@@ -45,14 +47,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d3a7t")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1416942173]
+[node name="Background" type="TextureRect" parent="." unique_id=931255832]
+modulate = Color(0.8509804, 0.8509804, 0.8509804, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.11764706, 0.22745098, 0.14117648, 1)
+texture = ExtResource("2_bws42")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1920899237]
 layout_mode = 1
@@ -78,9 +83,9 @@ horizontal_alignment = 1
 
 [node name="InstructionsLabel" type="Label" parent="VBoxContainer" unique_id=1872086498]
 layout_mode = 2
-text = "     WASD to move, Space to jump
+text = "     WASD / arrow keys to move, Space to jump
      Hold right mouse to aim, left click to shoot
-     Score as many points as you can in 60 seconds"
+     Defeat all 5 enemies before their rocks take you down"
 label_settings = SubResource("LabelSettings_dg84a")
 horizontal_alignment = 1
 
@@ -89,11 +94,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.11764706, 0.22745098, 0.14117648, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_r4u2a")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hncm8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dg84a")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bws42")
 text = "Play"
 
 [node name="ButtonClickSound" type="AudioStreamPlayer" parent="." unique_id=830893191]
