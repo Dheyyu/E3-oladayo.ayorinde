@@ -23,9 +23,13 @@ You are an archer on an open field surrounded by five rock throwers. Each one gu
 
 Hold right mouse to draw the bow. A dotted arc shows exactly where the arrow will fly, and it reaches farther as the power bar fills over one second. Click left mouse to let the arrow go. Arrows are physics objects that fall under gravity, so distant enemies need a higher aim. After each shot there is a short pause while the archer nocks the next arrow.
 
-Each enemy takes three arrows to defeat. Enemies throw rocks that arc toward where you are standing, so keep moving to make them miss. You have 100 health and each rock that hits you takes 20. Your health bar turns from green to yellow to red as you get hurt.
+Each enemy takes three arrows to defeat, and the bar over its head shows how close it is. Enemies throw rocks that arc toward where you are standing, so keep moving to make them miss. You have 100 health and each rock takes 20. Defeating an enemy fully restores your health, so staying aggressive keeps you alive.
 
 Defeat all five enemies to win. If your health runs out, you lose.
+
+## Juice
+
+The camera shakes when a rock hits you. Enemies bump bigger when an arrow lands and pop away when they are defeated. The health bar drains quickly when you are hit and fills back up smoothly when you heal, shifting from red to yellow to green as it rises. Inspired by [Juice It or Lose It](https://www.youtube.com/watch?v=Fy0aCDmgnxg).
 
 ## Third-Party Assets
 
