@@ -40,6 +40,8 @@ The camera shakes when a rock hits you. Enemies bump bigger when an arrow lands 
 
 - Bow draw, bow release, blocked shot, and enemy throw sounds from [Kenney's RPG Audio](https://kenney.nl/assets/rpg-audio) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
+- Replay and home icons from [Kenney's Game Icons](https://kenney.nl/assets/game-icons) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+
 - Arrow impact, enemy hit, and player hurt sounds from [Kenney's Impact Sounds](https://kenney.nl/assets/impact-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 - Button click and heal chime from [Kenney's Interface Sounds](https://kenney.nl/assets/interface-sounds) licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)

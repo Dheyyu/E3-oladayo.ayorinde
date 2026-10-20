@@ -41,7 +41,9 @@ func hide_arc() -> void:
 
 func _read_project_gravity() -> Vector3:
 	var gravity_strength: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-	var gravity_direction: Vector3 = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
+	var gravity_direction: Vector3 = ProjectSettings.get_setting(
+	"physics/3d/default_gravity_vector"
+	)
 	return gravity_direction * gravity_strength
 
 
@@ -61,11 +63,16 @@ func _create_dots() -> void:
 		_dots.append(dot)
 
 
-func _point_in_flight(launch_position: Vector3, launch_velocity: Vector3, flight_time: float) -> Vector3:
-	return launch_position + launch_velocity * flight_time + 0.5 * _gravity * flight_time * flight_time
+func _point_in_flight(
+	launch_position: Vector3, launch_velocity: Vector3, flight_time: float
+) -> Vector3:
+	var gravity_drop: Vector3 = 0.5 * _gravity * flight_time * flight_time
+	return launch_position + launch_velocity * flight_time + gravity_drop
 
 
 func _cast_between(from_point: Vector3, to_point: Vector3, shooter: RID) -> Dictionary:
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from_point, to_point)
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+	from_point, to_point
+	)
 	query.exclude = [shooter]
 	return get_world_3d().direct_space_state.intersect_ray(query)

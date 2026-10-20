@@ -34,7 +34,8 @@ func _animate_health_to(new_health: int) -> void:
 	var is_healing: bool = new_health > _health_bar.value
 	var duration_seconds: float = _HEAL_FILL_SECONDS if is_healing else _DAMAGE_DRAIN_SECONDS
 	_health_animation = create_tween()
-	_health_animation.tween_method(_draw_health, _health_bar.value, float(new_health), duration_seconds)
+	_health_animation.tween_method(
+	_draw_health, _health_bar.value, float(new_health), duration_seconds)
 
 
 func _draw_health(health: float) -> void:

@@ -181,8 +181,12 @@ func _orbit_camera(mouse_movement: Vector2) -> void:
 
 func _update_camera_zoom(delta: float) -> void:
 	var zoom_progress: float = minf(_CAMERA_ZOOM_SPEED * delta, 1.0)
-	var target_position: Vector3 = _AIM_CAMERA_POSITION if _is_drawing_bow else _default_camera_position
-	var target_field_of_view: float = _AIM_FIELD_OF_VIEW if _is_drawing_bow else _default_field_of_view
+	var target_position: Vector3 = (
+		_AIM_CAMERA_POSITION if _is_drawing_bow else _default_camera_position
+	)
+	var target_field_of_view: float = (
+		_AIM_FIELD_OF_VIEW if _is_drawing_bow else _default_field_of_view
+	)
 	_camera.position = _camera.position.lerp(target_position, zoom_progress)
 	_camera.fov = lerpf(_camera.fov, target_field_of_view, zoom_progress)
 
