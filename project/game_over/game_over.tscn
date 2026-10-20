@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://bwgpwdpho3ftk"]
 
 [ext_resource type="Script" uid="uid://caq7hguvvxybe" path="res://game_over/game_over.gd" id="1_5x5gj"]
-[ext_resource type="LabelSettings" uid="uid://b05j0psvmc2sx" path="res://hud/hud_label_settings.tres" id="2_fq5u1"]
 [ext_resource type="AudioStream" uid="uid://crdaqrkdof56f" path="res://main_menu/button_click.wav" id="3_ko24k"]
 [ext_resource type="AudioStream" uid="uid://bg5dhl646bnor" path="res://game_over/game_over_jingle.wav" id="4_otqin"]
 [ext_resource type="AudioStream" uid="uid://dwmcvw1c5ryy2" path="res://world/background_music.ogg" id="5_otqin"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ko24k"]
+font_size = 64
+font_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
-font_size = 24
+font_size = 36
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
@@ -74,8 +79,8 @@ alignment = 1
 [node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1701704861]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Time's Up!"
-label_settings = ExtResource("2_fq5u1")
+text = "..."
+label_settings = SubResource("LabelSettings_ko24k")
 horizontal_alignment = 1
 
 [node name="FinalScoreTitle" type="Label" parent="VBoxContainer" unique_id=1872086498]
