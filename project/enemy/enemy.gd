@@ -21,6 +21,7 @@ const _DEATH_FINAL_SCALE: float = 0.01
 @export var rock_scene: PackedScene
 @export var hit_sound: AudioStream
 @export var throw_sound: AudioStream
+@export var hit_volume_db: float = 6.0
 @export var throw_range: float = 22.0
 @export var seconds_between_throws: float = 2.5
 @export var rock_flight_seconds: float = 1.2
@@ -74,7 +75,7 @@ func register_hit() -> void:
 	if _is_dead():
 		return
 	_health -= arrow_damage
-	_play_sound(hit_sound)
+	_play_sound(hit_sound, hit_volume_db)
 	if _is_dead():
 		_die()
 		return
@@ -136,9 +137,10 @@ func _calculate_leg_swing(delta: float) -> float:
 	return sin(_stride_phase) * _LIMB_SWING_ANGLE
 
 
-func _play_sound(stream: AudioStream) -> void:
+func _play_sound(stream: AudioStream, volume_db: float = 0.0) -> void:
 	var sound: AudioStreamPlayer = AudioStreamPlayer.new()
 	sound.stream = stream
+	sound.volume_db = volume_db
 	sound.autoplay = true
 	sound.finished.connect(sound.queue_free)
 	add_sibling.call_deferred(sound)
